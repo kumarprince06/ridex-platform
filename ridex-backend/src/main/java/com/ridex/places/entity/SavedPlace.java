@@ -1,4 +1,4 @@
-package com.ridex.places;
+package com.ridex.places.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;

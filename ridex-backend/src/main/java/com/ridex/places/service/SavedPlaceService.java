@@ -1,8 +1,9 @@
-package com.ridex.places;
+package com.ridex.places.service;
 
 import java.math.BigDecimal;
 import java.util.List;
 
+import com.ridex.places.entity.SavedPlace;
 import com.ridex.places.repository.SavedPlaceRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;

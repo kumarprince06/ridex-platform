@@ -1,5 +1,6 @@
-package com.ridex.places;
+package com.ridex.places.controller;
 
+import com.ridex.places.service.SavedPlaceService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;

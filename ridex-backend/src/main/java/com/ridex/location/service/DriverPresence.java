@@ -44,7 +44,7 @@ public class DriverPresence {
     private static final String SEEN_KEY = "drivers:seen";
 
     // A driver whose app died leaves a stale pin. Anything older than this is not really there.
-    static final Duration STALE_AFTER = Duration.ofMinutes(2);
+    public static final Duration STALE_AFTER = Duration.ofMinutes(2);
 
     // Fetched beyond the limit so a pin that went stale since the last sweep cannot shrink a wave.
     private static final int STALE_HEADROOM = 2;

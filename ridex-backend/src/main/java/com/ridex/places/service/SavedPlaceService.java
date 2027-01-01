@@ -3,6 +3,7 @@ package com.ridex.places;
 import java.math.BigDecimal;
 import java.util.List;
 
+import com.ridex.places.repository.SavedPlaceRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

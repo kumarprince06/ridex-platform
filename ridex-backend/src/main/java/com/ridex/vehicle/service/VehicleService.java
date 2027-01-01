@@ -1,4 +1,4 @@
-package com.ridex.vehicle;
+package com.ridex.vehicle.service;
 
 import java.time.LocalDate;
 import java.time.ZoneOffset;
@@ -14,12 +14,13 @@ import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ForbiddenException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.vehicle.domain.DriverVehicle;
-import com.ridex.vehicle.domain.VehicleStatus;
+import com.ridex.vehicle.entity.DriverVehicle;
+import com.ridex.vehicle.enums.VehicleStatus;
 import com.ridex.vehicle.dto.AddVehicleRequest;
 import com.ridex.vehicle.dto.VehicleResponse;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
 
 @Service
 @RequiredArgsConstructor

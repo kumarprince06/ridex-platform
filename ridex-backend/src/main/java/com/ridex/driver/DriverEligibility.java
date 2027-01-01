@@ -2,7 +2,7 @@ package com.ridex.driver;
 
 import org.springframework.stereotype.Component;
 
-import com.ridex.vehicle.VehicleService;
+import com.ridex.vehicle.service.VehicleService;
 import com.ridex.wallet.DriverWalletService;
 
 import lombok.RequiredArgsConstructor;

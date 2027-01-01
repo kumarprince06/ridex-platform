@@ -4,8 +4,8 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.vehicle.DriverVehicleRepository;
-import com.ridex.vehicle.domain.DriverVehicle;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
+import com.ridex.vehicle.entity.DriverVehicle;
 
 import lombok.RequiredArgsConstructor;
 

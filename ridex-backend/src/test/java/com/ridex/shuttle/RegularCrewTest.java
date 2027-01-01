@@ -30,10 +30,10 @@ import com.ridex.shuttle.dto.FareMatrixRequest;
 import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.StopRequest;
-import com.ridex.vehicle.DriverVehicleRepository;
-import com.ridex.vehicle.domain.DriverVehicle;
-import com.ridex.vehicle.domain.VehicleStatus;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
+import com.ridex.vehicle.entity.DriverVehicle;
+import com.ridex.vehicle.enums.VehicleStatus;
+import com.ridex.vehicle.enums.VehicleType;
 
 @IntegrationTest
 class RegularCrewTest {

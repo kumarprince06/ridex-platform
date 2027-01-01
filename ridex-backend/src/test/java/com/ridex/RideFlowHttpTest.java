@@ -42,10 +42,10 @@ import com.ridex.maps.MapsService;
 import com.ridex.maps.domain.RouteEstimate;
 import com.ridex.platform.security.JwtService;
 import com.ridex.rider.RiderProfileService;
-import com.ridex.vehicle.DriverVehicleRepository;
-import com.ridex.vehicle.domain.DriverVehicle;
-import com.ridex.vehicle.domain.VehicleStatus;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
+import com.ridex.vehicle.entity.DriverVehicle;
+import com.ridex.vehicle.enums.VehicleStatus;
+import com.ridex.vehicle.enums.VehicleType;
 
 /**
  * One ride from booking to receipt, through the API both apps call. TripLifecycleTest drives the

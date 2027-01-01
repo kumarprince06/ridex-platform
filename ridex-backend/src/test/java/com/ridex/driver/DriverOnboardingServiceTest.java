@@ -21,8 +21,8 @@ import com.ridex.driver.domain.DriverDocumentType;
 import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
 import com.ridex.location.service.DriverPresence;
-import com.ridex.vehicle.VehicleService;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.service.VehicleService;
+import com.ridex.vehicle.enums.VehicleType;
 import com.ridex.vehicle.dto.AddVehicleRequest;
 import com.ridex.shared.exception.ConflictException;
 

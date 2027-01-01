@@ -1,4 +1,4 @@
-package com.ridex.vehicle.domain;
+package com.ridex.vehicle.entity;
 
 import java.time.Instant;
 
@@ -21,6 +21,8 @@ import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.vehicle.enums.VehicleStatus;
+import com.ridex.vehicle.enums.VehicleType;
 
 @Getter
 @Setter

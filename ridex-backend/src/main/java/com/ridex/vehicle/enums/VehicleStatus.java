@@ -1,4 +1,4 @@
-package com.ridex.vehicle.domain;
+package com.ridex.vehicle.enums;
 
 public enum VehicleStatus {
 

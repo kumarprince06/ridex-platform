@@ -33,8 +33,8 @@ import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.ShuttleLiveResponse;
 import com.ridex.shuttle.dto.StopRequest;
-import com.ridex.vehicle.DriverVehicleRepository;
-import com.ridex.vehicle.domain.DriverVehicle;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
+import com.ridex.vehicle.entity.DriverVehicle;
 
 import lombok.RequiredArgsConstructor;
 import com.ridex.admin.dto.PageResponse;

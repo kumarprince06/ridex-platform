@@ -62,7 +62,7 @@ class TripLifecycleTest {
     @Autowired private DriverProfileService driverProfileService;
     @Autowired private RiderProfileService riderProfileService;
     @Autowired private UserRepository userRepository;
-    @Autowired private com.ridex.vehicle.VehicleService vehicleService;
+    @Autowired private com.ridex.vehicle.service.VehicleService vehicleService;
     @Autowired private com.ridex.admin.AdminRideQueries adminRides;
 
     private String riderUserId;
@@ -108,7 +108,7 @@ class TripLifecycleTest {
     @Test
     void bothSidesSeeTheSamePersonAndTheSameAddresses() {
         var vehicle = vehicleService.add(driverUserId, new com.ridex.vehicle.dto.AddVehicleRequest(
-                com.ridex.vehicle.domain.VehicleType.SEDAN, "Toyota", "Camry", 2022, "White", 4,
+                com.ridex.vehicle.enums.VehicleType.SEDAN, "Toyota", "Camry", 2022, "White", 4,
                 "KA-01-TL-" + (System.nanoTime() % 10000)));
         vehicleService.review(vehicle.id(), true);
 

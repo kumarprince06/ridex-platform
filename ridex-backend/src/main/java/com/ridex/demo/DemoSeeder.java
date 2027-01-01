@@ -25,8 +25,8 @@ import com.ridex.driver.domain.DriverDocumentStatus;
 import com.ridex.driver.domain.DriverDocumentType;
 import com.ridex.driver.domain.DriverProfile;
 import com.ridex.rider.RiderProfileService;
-import com.ridex.vehicle.VehicleService;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.service.VehicleService;
+import com.ridex.vehicle.enums.VehicleType;
 import com.ridex.vehicle.dto.AddVehicleRequest;
 
 import lombok.RequiredArgsConstructor;

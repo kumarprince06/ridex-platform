@@ -18,7 +18,7 @@ import com.ridex.driver.dto.DriverDocumentResponse;
 import com.ridex.driver.dto.OnboardingResponse;
 import com.ridex.driver.dto.ReviewDecisionRequest;
 import com.ridex.platform.security.JwtPrincipal;
-import com.ridex.vehicle.VehicleService;
+import com.ridex.vehicle.service.VehicleService;
 import com.ridex.vehicle.dto.VehicleResponse;
 
 import jakarta.validation.Valid;

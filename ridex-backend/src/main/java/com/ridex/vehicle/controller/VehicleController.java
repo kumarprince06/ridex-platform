@@ -1,4 +1,4 @@
-package com.ridex.vehicle;
+package com.ridex.vehicle.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,6 +15,7 @@ import com.ridex.vehicle.dto.VehicleResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.vehicle.service.VehicleService;
 
 @Tag(name = "Vehicles")
 @RestController

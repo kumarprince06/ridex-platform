@@ -1,4 +1,4 @@
-package com.ridex.legal;
+package com.ridex.legal.entity;
 
 import java.time.Instant;
 

@@ -8,6 +8,9 @@ import static org.mockito.Mockito.when;
 
 import java.util.Optional;
 
+import com.ridex.legal.entity.LegalDocument;
+import com.ridex.legal.repository.LegalDocumentRepository;
+import com.ridex.legal.service.LegalDocumentService;
 import org.junit.jupiter.api.Test;
 
 import com.ridex.legal.dto.UpdateLegalDocumentRequest;

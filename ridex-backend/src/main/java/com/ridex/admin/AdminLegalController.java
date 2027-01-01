@@ -9,7 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import com.ridex.legal.LegalDocumentService;
+import com.ridex.legal.service.LegalDocumentService;
 import com.ridex.legal.dto.LegalDocumentResponse;
 import com.ridex.legal.dto.UpdateLegalDocumentRequest;
 import com.ridex.platform.security.JwtPrincipal;

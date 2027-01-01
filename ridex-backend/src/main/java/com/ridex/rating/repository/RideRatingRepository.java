@@ -1,5 +1,6 @@
-package com.ridex.rating;
+package com.ridex.rating.repository;
 
+import com.ridex.rating.entity.RideRating;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface RideRatingRepository extends JpaRepository<RideRating, String> {

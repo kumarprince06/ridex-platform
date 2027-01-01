@@ -1,5 +1,6 @@
 package com.ridex.driver;
 
+import com.ridex.rating.service.RatingService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
@@ -45,7 +46,7 @@ public class DriverController {
 
     private final DriverProfileService driverProfileService;
     private final com.ridex.ride.RideRequestService rideRequestService;
-    private final com.ridex.rating.RatingService ratingService;
+    private final RatingService ratingService;
     private final DriverOnboardingService driverOnboardingService;
 
     @Operation(summary = "Get the driver's profile")

@@ -13,7 +13,7 @@ import com.ridex.payment.PaymentService;
 import com.ridex.payment.dto.ConfirmPaymentRequest;
 import com.ridex.payment.dto.RidePaymentResponse;
 import com.ridex.platform.security.JwtPrincipal;
-import com.ridex.rating.RatingService;
+import com.ridex.rating.service.RatingService;
 import com.ridex.rating.dto.RateRideRequest;
 import com.ridex.ride.domain.CancelledBy;
 import com.ridex.ride.dto.CancelRideRequest;

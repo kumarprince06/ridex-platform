@@ -9,6 +9,8 @@ import static org.mockito.Mockito.when;
 import java.util.EnumSet;
 import java.util.List;
 
+import com.ridex.rating.repository.RideRatingRepository;
+import com.ridex.rating.service.RatingService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

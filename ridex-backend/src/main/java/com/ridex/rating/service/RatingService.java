@@ -1,9 +1,11 @@
-package com.ridex.rating;
+package com.ridex.rating.service;
 
 import java.math.BigDecimal;
 import java.time.Instant;
 import java.math.RoundingMode;
 
+import com.ridex.rating.entity.RideRating;
+import com.ridex.rating.repository.RideRatingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

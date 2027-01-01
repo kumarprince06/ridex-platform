@@ -1,4 +1,4 @@
-package com.ridex.rating;
+package com.ridex.rating.entity;
 
 import java.time.Instant;
 

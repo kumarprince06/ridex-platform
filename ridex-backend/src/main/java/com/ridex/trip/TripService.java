@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Optional;
 import java.util.Set;
 
+import com.ridex.rating.repository.RideRatingRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -74,7 +75,7 @@ public class TripService {
     private final PaymentService paymentService;
     private final Notifier notifier;
     private final com.ridex.payment.DriverEarningRepository driverEarningRepository;
-    private final com.ridex.rating.RideRatingRepository rideRatingRepository;
+    private final RideRatingRepository rideRatingRepository;
 
     /**
      * Creates the trip and its pickup code the moment a driver is assigned.

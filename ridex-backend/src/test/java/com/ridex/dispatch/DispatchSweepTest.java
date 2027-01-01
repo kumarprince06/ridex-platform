@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.util.EnumSet;
 import java.util.List;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -61,6 +62,13 @@ class DispatchSweepTest {
     // The test class is not @Transactional on purpose, so a modifying query needs its own.
     @Autowired private org.springframework.transaction.support.TransactionTemplate transactions;
     @Autowired private io.micrometer.core.instrument.MeterRegistry meterRegistry;
+
+    // A setField on the shared singleton outlives this test and leaks into every
+// other test class that reuses the cached Spring context.
+    @AfterEach
+    void restoreSearchTimeout() {
+        ReflectionTestUtils.setField(dispatchSweep, "searchTimeoutSeconds", 180L);
+    }
 
     private String riderUserId;
 

@@ -1,4 +1,4 @@
-package com.ridex.wallet;
+package com.ridex.wallet.service;
 
 import java.time.Instant;
 import java.util.Currency;
@@ -23,6 +23,8 @@ import com.ridex.wallet.dto.TopUpCheckout;
 import com.ridex.wallet.dto.WalletResponse;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.wallet.entity.DriverWalletTopUp;
+import com.ridex.wallet.repository.DriverWalletTopUpRepository;
 
 /**
  * The driver wallet: the driver ledger balance, read as what the driver owes or is owed.

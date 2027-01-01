@@ -1,4 +1,4 @@
-package com.ridex.wallet;
+package com.ridex.wallet.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,6 +15,7 @@ import com.ridex.wallet.dto.WalletResponse;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Size;
 import lombok.RequiredArgsConstructor;
+import com.ridex.wallet.service.DriverWalletService;
 
 @Tag(name = "Driver wallet")
 @RestController

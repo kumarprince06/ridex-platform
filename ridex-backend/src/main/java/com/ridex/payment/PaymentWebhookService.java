@@ -13,7 +13,7 @@ import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.shuttle.PassService;
 import com.ridex.shuttle.ShuttleBookingRepository;
 import com.ridex.shuttle.ShuttleService;
-import com.ridex.wallet.DriverWalletService;
+import com.ridex.wallet.service.DriverWalletService;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;

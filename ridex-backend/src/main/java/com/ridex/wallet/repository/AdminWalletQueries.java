@@ -1,4 +1,4 @@
-package com.ridex.wallet;
+package com.ridex.wallet.repository;
 
 import java.sql.Timestamp;
 import java.util.List;

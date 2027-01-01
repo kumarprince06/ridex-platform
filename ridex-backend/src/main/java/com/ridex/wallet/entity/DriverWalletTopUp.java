@@ -1,4 +1,4 @@
-package com.ridex.wallet;
+package com.ridex.wallet.entity;
 
 import java.time.Instant;
 

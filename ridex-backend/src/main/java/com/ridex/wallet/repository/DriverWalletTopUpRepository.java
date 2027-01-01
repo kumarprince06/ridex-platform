@@ -1,8 +1,9 @@
-package com.ridex.wallet;
+package com.ridex.wallet.repository;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
+import com.ridex.wallet.entity.DriverWalletTopUp;
 
 public interface DriverWalletTopUpRepository extends JpaRepository<DriverWalletTopUp, String> {
 

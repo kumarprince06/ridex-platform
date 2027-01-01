@@ -23,7 +23,7 @@ import com.ridex.ride.domain.RideStatus;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.trip.TripService;
-import com.ridex.wallet.DriverWalletService;
+import com.ridex.wallet.service.DriverWalletService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

@@ -3,7 +3,7 @@ package com.ridex.places.entity;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.Column;

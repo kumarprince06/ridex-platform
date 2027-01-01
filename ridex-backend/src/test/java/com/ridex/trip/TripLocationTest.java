@@ -44,7 +44,7 @@ import com.ridex.pricing.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.ride.RideRequestService;
 import com.ridex.ride.dto.CreateRideRequest;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 
 /** The car's position reaches the rider of that trip, and nobody else can listen in. */
 @IntegrationTest

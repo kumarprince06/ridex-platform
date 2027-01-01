@@ -13,11 +13,13 @@ import org.junit.jupiter.api.Test;
 import com.ridex.auth.UserIdentityService;
 import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.rider.dto.UpdateRiderProfileRequest;
 
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
+import com.ridex.rider.repository.RiderProfileRepository;
+import com.ridex.rider.service.RiderProfileService;
 
 class RiderProfileServiceTest {
 

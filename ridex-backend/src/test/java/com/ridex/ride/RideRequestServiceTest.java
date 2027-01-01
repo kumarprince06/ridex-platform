@@ -31,7 +31,7 @@ import com.ridex.ride.domain.CancellationReason;
 import com.ridex.ride.dto.CancelRideRequest;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.ride.dto.RideResponse;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 

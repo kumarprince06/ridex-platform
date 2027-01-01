@@ -1,4 +1,4 @@
-package com.ridex.rider.domain;
+package com.ridex.rider.entity;
 
 import java.time.Instant;
 

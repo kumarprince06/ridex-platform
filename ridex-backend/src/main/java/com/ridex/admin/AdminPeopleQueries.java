@@ -24,7 +24,7 @@ import com.ridex.points.PointsService;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideRequest;
 import com.ridex.ride.domain.RideStatus;
-import com.ridex.rider.RiderProfileRepository;
+import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;

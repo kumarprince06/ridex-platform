@@ -10,7 +10,7 @@ import com.ridex.driver.DriverProfileRepository;
 import com.ridex.driver.domain.DriverProfile;
 import com.ridex.payment.domain.Payment;
 import com.ridex.ride.domain.RideRequest;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.trip.TripRepository;
 
 import lombok.RequiredArgsConstructor;

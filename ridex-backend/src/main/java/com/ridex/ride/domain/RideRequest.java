@@ -6,7 +6,7 @@ import java.time.Instant;
 import com.ridex.payment.domain.PaymentMethod;
 import com.ridex.pricing.domain.FareEstimate;
 import com.ridex.pricing.domain.RideType;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.*;

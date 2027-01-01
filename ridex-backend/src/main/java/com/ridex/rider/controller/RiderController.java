@@ -1,4 +1,4 @@
-package com.ridex.rider;
+package com.ridex.rider.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -18,6 +18,7 @@ import com.ridex.rider.dto.UpdateRiderProfileRequest;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.rider.service.RiderProfileService;
 
 @Tag(name = "Rider profile")
 @RestController

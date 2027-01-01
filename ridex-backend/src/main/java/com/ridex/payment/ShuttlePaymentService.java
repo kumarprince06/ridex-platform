@@ -9,7 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ridex.payment.domain.Payment;
 import com.ridex.payment.domain.PaymentMethod;
 import com.ridex.payment.domain.PaymentStatus;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shared.money.Money;

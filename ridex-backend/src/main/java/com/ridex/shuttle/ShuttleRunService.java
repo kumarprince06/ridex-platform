@@ -18,7 +18,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 import com.ridex.driver.DriverProfileRepository;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.notification.Notifier;
-import com.ridex.rider.RiderProfileRepository;
+import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ForbiddenException;
 import com.ridex.shared.exception.NotFoundException;

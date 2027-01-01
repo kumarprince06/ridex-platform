@@ -24,7 +24,7 @@ import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
 import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shuttle.domain.Route;

@@ -1,4 +1,4 @@
-package com.ridex.rider;
+package com.ridex.rider.repository;
 
 import java.util.Optional;
 
@@ -8,7 +8,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 
 public interface RiderProfileRepository extends JpaRepository<RiderProfile, String> {
 

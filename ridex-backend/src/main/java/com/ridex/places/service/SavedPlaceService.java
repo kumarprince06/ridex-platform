@@ -10,8 +10,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.places.dto.SavedPlaceRequest;
 import com.ridex.places.dto.SavedPlaceResponse;
-import com.ridex.rider.RiderProfileRepository;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.repository.RiderProfileRepository;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;

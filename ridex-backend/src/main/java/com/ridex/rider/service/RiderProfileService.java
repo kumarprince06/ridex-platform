@@ -1,16 +1,17 @@
-package com.ridex.rider;
+package com.ridex.rider.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.auth.UserIdentityService;
 import com.ridex.auth.domain.User;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.entity.RiderProfile;
 import com.ridex.rider.dto.RiderProfileResponse;
 import com.ridex.rider.dto.UpdateRiderProfileRequest;
 
 import com.ridex.shared.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import com.ridex.rider.repository.RiderProfileRepository;
 
 @Service
 @RequiredArgsConstructor

@@ -21,7 +21,7 @@ import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
 import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shuttle.dto.AdminRouteResponse;

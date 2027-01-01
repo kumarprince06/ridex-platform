@@ -24,7 +24,7 @@ import com.ridex.driver.domain.DriverDocument;
 import com.ridex.driver.domain.DriverDocumentStatus;
 import com.ridex.driver.domain.DriverDocumentType;
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.vehicle.service.VehicleService;
 import com.ridex.vehicle.enums.VehicleType;
 import com.ridex.vehicle.dto.AddVehicleRequest;

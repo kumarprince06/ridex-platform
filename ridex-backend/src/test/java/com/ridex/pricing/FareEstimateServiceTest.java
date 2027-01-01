@@ -27,7 +27,7 @@ import com.ridex.pricing.domain.FareEstimate;
 import com.ridex.pricing.domain.FareLineType;
 import com.ridex.pricing.dto.EstimateOptionResponse;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 
 // Against the real schema and the seeded rates, with only the billed maps call stubbed.
 @IntegrationTest

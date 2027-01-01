@@ -23,7 +23,7 @@ import com.ridex.driver.DriverProfileService;
 import com.ridex.notification.OutboxRepository;
 import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shuttle.domain.Route;
 import com.ridex.shuttle.domain.RouteFare;

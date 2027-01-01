@@ -41,7 +41,7 @@ import com.ridex.driver.domain.DriverProfile;
 import com.ridex.maps.MapsService;
 import com.ridex.maps.domain.RouteEstimate;
 import com.ridex.platform.security.JwtService;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.vehicle.repository.DriverVehicleRepository;
 import com.ridex.vehicle.entity.DriverVehicle;
 import com.ridex.vehicle.enums.VehicleStatus;

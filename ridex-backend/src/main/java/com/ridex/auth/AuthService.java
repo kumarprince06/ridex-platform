@@ -41,7 +41,7 @@ import com.ridex.driver.DriverProfileService;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.platform.ratelimit.RateLimiter;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.platform.ratelimit.TooManyRequestsException;
 import com.ridex.platform.security.JwtService;
 import com.ridex.shared.exception.NotFoundException;

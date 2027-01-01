@@ -32,7 +32,7 @@ import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.payment.domain.PayoutStatus;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideStatus;
-import com.ridex.rider.RiderProfileRepository;
+import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.support.SupportTicketRepository;
 import com.ridex.support.domain.TicketStatus;
 

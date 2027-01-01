@@ -15,7 +15,7 @@ import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
 import com.ridex.places.dto.SavedPlaceRequest;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 
 /** Places a rider named, and whose they are. */
 @IntegrationTest

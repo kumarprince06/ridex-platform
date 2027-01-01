@@ -31,7 +31,7 @@ import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.platform.ratelimit.RateLimiter;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.platform.ratelimit.TooManyRequestsException;
 
 import com.ridex.auth.domain.AppContext;

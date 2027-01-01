@@ -35,7 +35,7 @@ import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.ride.RideRequestService;
 import com.ridex.ride.domain.RideStatus;
 import com.ridex.ride.dto.CreateRideRequest;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.trip.domain.Trip;
 import com.ridex.trip.dto.CompleteTripRequest;

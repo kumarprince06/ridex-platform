@@ -22,7 +22,7 @@ import com.ridex.auth.domain.UserStatus;
 import com.ridex.notification.OutboxRepository;
 import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shuttle.dto.AdminRouteResponse;
 import com.ridex.shuttle.dto.BookSeatRequest;
 import com.ridex.shuttle.dto.FareMatrixRequest;

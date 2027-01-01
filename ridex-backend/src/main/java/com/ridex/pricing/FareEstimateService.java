@@ -15,8 +15,8 @@ import com.ridex.pricing.domain.*;
 import com.ridex.pricing.dto.EstimateOptionResponse;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.pricing.dto.FareLineResponse;
-import com.ridex.rider.RiderProfileRepository;
-import com.ridex.rider.domain.RiderProfile;
+import com.ridex.rider.repository.RiderProfileRepository;
+import com.ridex.rider.entity.RiderProfile;
 
 import com.ridex.shared.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;

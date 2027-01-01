@@ -1,6 +1,6 @@
 package com.ridex.support.dto;
 
-import com.ridex.support.domain.TicketCategory;
+import com.ridex.support.enums.TicketCategory;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;

@@ -1,4 +1,4 @@
-package com.ridex.support.domain;
+package com.ridex.support.enums;
 
 /**
  * What a ticket is about.

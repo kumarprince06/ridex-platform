@@ -1,4 +1,4 @@
-package com.ridex.support.domain;
+package com.ridex.support.enums;
 
 public enum TicketStatus {
     OPEN,

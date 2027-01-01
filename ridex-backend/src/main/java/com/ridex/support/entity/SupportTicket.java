@@ -1,4 +1,4 @@
-package com.ridex.support.domain;
+package com.ridex.support.entity;
 
 import java.time.Instant;
 
@@ -8,6 +8,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.support.enums.TicketCategory;
+import com.ridex.support.enums.TicketPriority;
+import com.ridex.support.enums.TicketStatus;
 
 @Getter
 @Setter

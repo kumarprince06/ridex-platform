@@ -1,4 +1,4 @@
-package com.ridex.support;
+package com.ridex.support.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,6 +16,7 @@ import com.ridex.support.dto.TicketResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.support.service.SupportService;
 
 /**
  * Support, from the rider's or driver's side.

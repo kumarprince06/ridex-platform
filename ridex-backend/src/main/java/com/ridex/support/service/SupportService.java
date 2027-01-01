@@ -1,4 +1,4 @@
-package com.ridex.support;
+package com.ridex.support.service;
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -14,10 +14,13 @@ import com.ridex.auth.domain.UserRole;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
-import com.ridex.support.domain.*;
+import com.ridex.support.entity.*;
+import com.ridex.support.enums.*;
 import com.ridex.support.dto.*;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.support.repository.SupportMessageRepository;
+import com.ridex.support.repository.SupportTicketRepository;
 
 /**
  * Support tickets, raised by riders and drivers alike.

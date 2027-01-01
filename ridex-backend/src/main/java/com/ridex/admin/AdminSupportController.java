@@ -9,8 +9,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.ridex.admin.dto.PageResponse;
 import com.ridex.platform.security.JwtPrincipal;
-import com.ridex.support.SupportService;
-import com.ridex.support.domain.TicketStatus;
+import com.ridex.support.service.SupportService;
+import com.ridex.support.enums.TicketStatus;
 import com.ridex.support.dto.PostMessageRequest;
 import com.ridex.support.dto.ResolveTicketRequest;
 import com.ridex.support.dto.TicketResponse;

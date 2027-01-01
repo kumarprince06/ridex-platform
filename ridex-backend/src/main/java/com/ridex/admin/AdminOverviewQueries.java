@@ -33,8 +33,8 @@ import com.ridex.payment.domain.PayoutStatus;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideStatus;
 import com.ridex.rider.repository.RiderProfileRepository;
-import com.ridex.support.SupportTicketRepository;
-import com.ridex.support.domain.TicketStatus;
+import com.ridex.support.repository.SupportTicketRepository;
+import com.ridex.support.enums.TicketStatus;
 
 import lombok.RequiredArgsConstructor;
 

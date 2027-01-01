@@ -20,7 +20,7 @@ import com.ridex.auth.domain.UserStatus;
 import com.ridex.driver.domain.DriverDocumentType;
 import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.vehicle.VehicleService;
 import com.ridex.vehicle.domain.VehicleType;
 import com.ridex.vehicle.dto.AddVehicleRequest;

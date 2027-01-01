@@ -18,7 +18,7 @@ import com.ridex.driver.DriverCard;
 import com.ridex.driver.DriverProfileRepository;
 import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.payment.PaymentService;
 import com.ridex.points.PointsService;
 import com.ridex.ride.RideRequestRepository;

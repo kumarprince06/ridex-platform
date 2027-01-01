@@ -39,7 +39,7 @@ import com.ridex.driver.DriverProfileRepository;
 import com.ridex.driver.DriverProfileService;
 import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.maps.MapsService;
 import com.ridex.maps.domain.RouteEstimate;
 import com.ridex.payment.domain.LedgerAccountType;

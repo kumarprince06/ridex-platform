@@ -15,7 +15,7 @@ import com.ridex.driver.DriverCard;
 import com.ridex.shared.exception.ForbiddenException;
 import com.ridex.notification.Notifier;
 import com.ridex.driver.DriverProfileRepository;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.payment.CancellationSettlement;
 import com.ridex.payment.OutstandingPayments;
 import com.ridex.payment.PaymentService;

@@ -10,7 +10,7 @@ import com.ridex.dispatch.dto.LocationRequest;
 import com.ridex.driver.DriverEligibility;
 import com.ridex.driver.DriverProfileRepository;
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;

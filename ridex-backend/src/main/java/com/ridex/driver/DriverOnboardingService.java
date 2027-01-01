@@ -12,7 +12,7 @@ import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
 import com.ridex.driver.dto.OnboardingResponse;
 import com.ridex.driver.domain.DriverDocumentType;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.shared.exception.NotFoundException;

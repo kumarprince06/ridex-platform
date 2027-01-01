@@ -6,7 +6,7 @@ import java.time.Instant;
 import org.springframework.stereotype.Component;
 
 import com.ridex.driver.DriverCard;
-import com.ridex.location.DriverPresence;
+import com.ridex.location.service.DriverPresence;
 import com.ridex.shuttle.dto.CrewResponse;
 
 import lombok.RequiredArgsConstructor;

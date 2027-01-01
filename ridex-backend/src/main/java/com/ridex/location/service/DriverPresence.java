@@ -1,4 +1,4 @@
-package com.ridex.location;
+package com.ridex.location.service;
 
 import java.time.Duration;
 import java.util.LinkedHashMap;
@@ -22,6 +22,7 @@ import org.springframework.data.redis.domain.geo.GeoReference;
 import org.springframework.stereotype.Component;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.location.scheduler.StaleLocationEvictionSweep;
 
 /**
  * Where the on-duty drivers are, in Redis.

@@ -1,4 +1,4 @@
-package com.ridex.maps;
+package com.ridex.maps.service;
 
 import java.time.Duration;
 import java.util.Locale;
@@ -7,7 +7,7 @@ import java.util.Optional;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.stereotype.Component;
 
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.model.RouteEstimate;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -25,9 +25,9 @@ import tools.jackson.databind.ObjectMapper;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-class RouteCache {
+public class RouteCache {
 
-    static final Duration TTL = Duration.ofMinutes(5);
+    public static final Duration TTL = Duration.ofMinutes(5);
 
     private final StringRedisTemplate redis;
     private final ObjectMapper objectMapper;
@@ -36,7 +36,7 @@ class RouteCache {
      * Four decimal places, about 11 metres: a pin nudged across the same driveway is the same
      * route, and the cache should say so rather than pay for it again.
      */
-    static String key(double pickupLat, double pickupLng, double destinationLat, double destinationLng) {
+    public static String key(double pickupLat, double pickupLng, double destinationLat, double destinationLng) {
         return String.format(Locale.ROOT, "maps:route:%.4f,%.4f:%.4f,%.4f",
                 pickupLat, pickupLng, destinationLat, destinationLng);
     }

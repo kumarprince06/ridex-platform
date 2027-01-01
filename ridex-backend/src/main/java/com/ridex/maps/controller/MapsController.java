@@ -1,4 +1,4 @@
-package com.ridex.maps;
+package com.ridex.maps.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -9,10 +9,11 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
-import com.ridex.maps.domain.GeoLocation;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.model.GeoLocation;
+import com.ridex.maps.model.RouteEstimate;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.maps.service.MapsService;
 
 @Tag(name = "Maps")
 @RestController

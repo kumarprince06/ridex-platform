@@ -1,4 +1,4 @@
-package com.ridex.maps.domain;
+package com.ridex.maps.model;
 
 public record RouteEstimate(
         double distanceMeters,

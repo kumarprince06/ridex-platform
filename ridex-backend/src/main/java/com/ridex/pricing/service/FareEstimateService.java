@@ -9,8 +9,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.maps.MapsService;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.service.MapsService;
+import com.ridex.maps.model.RouteEstimate;
 import com.ridex.pricing.entity.*;
 import com.ridex.pricing.enums.*;
 import com.ridex.pricing.model.*;

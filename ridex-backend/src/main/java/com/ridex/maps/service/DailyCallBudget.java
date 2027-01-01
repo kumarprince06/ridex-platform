@@ -1,4 +1,4 @@
-package com.ridex.maps;
+package com.ridex.maps.service;
 
 import java.time.Duration;
 import java.time.LocalDate;

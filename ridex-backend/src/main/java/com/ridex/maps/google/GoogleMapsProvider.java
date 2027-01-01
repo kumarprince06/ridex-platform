@@ -1,9 +1,9 @@
 package com.ridex.maps.google;
 
-import com.ridex.maps.DailyCallBudget;
-import com.ridex.maps.MapsProvider;
-import com.ridex.maps.domain.GeoLocation;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.service.DailyCallBudget;
+import com.ridex.maps.service.MapsProvider;
+import com.ridex.maps.model.GeoLocation;
+import com.ridex.maps.model.RouteEstimate;
 
 import java.net.URI;
 import java.util.List;

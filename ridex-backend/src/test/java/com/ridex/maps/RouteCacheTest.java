@@ -16,9 +16,11 @@ import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import com.ridex.IntegrationTest;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.model.RouteEstimate;
 import com.ridex.maps.google.GoogleMapsProvider;
 import com.ridex.shared.exception.ProviderUnavailableException;
+import com.ridex.maps.service.MapsService;
+import com.ridex.maps.service.RouteCache;
 
 /** The same trip asked twice in five minutes is one billed provider call, not two. */
 @IntegrationTest

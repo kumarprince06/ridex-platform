@@ -1,9 +1,9 @@
-package com.ridex.maps;
+package com.ridex.maps.service;
 
 import java.util.List;
 
-import com.ridex.maps.domain.GeoLocation;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.model.GeoLocation;
+import com.ridex.maps.model.RouteEstimate;
 
 public interface MapsProvider {
 

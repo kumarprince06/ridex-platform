@@ -1,4 +1,4 @@
-package com.ridex.dispatch.domain;
+package com.ridex.dispatch.entity;
 
 import java.time.Instant;
 
@@ -10,6 +10,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.dispatch.enums.OfferStatus;
 
 @Getter
 @Setter

@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.service;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -10,8 +10,8 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.dispatch.domain.OfferStatus;
-import com.ridex.dispatch.domain.RideOffer;
+import com.ridex.dispatch.enums.OfferStatus;
+import com.ridex.dispatch.entity.RideOffer;
 import com.ridex.dispatch.dto.OfferResponse;
 import com.ridex.driver.DriverProfileRepository;
 import com.ridex.driver.domain.DriverOnboardingStatus;
@@ -27,6 +27,7 @@ import com.ridex.wallet.service.DriverWalletService;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.dispatch.repository.RideOfferRepository;
 
 @Slf4j
 @Service

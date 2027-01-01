@@ -1,4 +1,4 @@
-package com.ridex.dispatch.domain;
+package com.ridex.dispatch.enums;
 
 public enum OfferStatus {
     OFFERED,

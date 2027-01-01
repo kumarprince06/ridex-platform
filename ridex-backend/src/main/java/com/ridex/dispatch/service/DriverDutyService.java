@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.service;
 
 import java.time.Instant;
 

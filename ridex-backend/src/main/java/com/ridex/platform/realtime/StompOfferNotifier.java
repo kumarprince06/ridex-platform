@@ -3,7 +3,7 @@ package com.ridex.platform.realtime;
 import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Component;
 
-import com.ridex.dispatch.OfferNotifier;
+import com.ridex.dispatch.service.OfferNotifier;
 import com.ridex.dispatch.dto.OfferResponse;
 
 import lombok.RequiredArgsConstructor;

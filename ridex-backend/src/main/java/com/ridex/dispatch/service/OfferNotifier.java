@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.service;
 
 import com.ridex.dispatch.dto.OfferResponse;
 

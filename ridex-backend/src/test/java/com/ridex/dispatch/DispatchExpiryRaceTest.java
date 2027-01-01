@@ -29,7 +29,7 @@ import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
-import com.ridex.dispatch.domain.OfferStatus;
+import com.ridex.dispatch.enums.OfferStatus;
 import com.ridex.driver.DriverProfileRepository;
 import com.ridex.driver.DriverProfileService;
 import com.ridex.driver.domain.DriverOnboardingStatus;
@@ -45,6 +45,10 @@ import com.ridex.ride.domain.RideStatus;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
+import com.ridex.dispatch.service.DispatchService;
+import com.ridex.dispatch.scheduler.DispatchSweep;
+import com.ridex.dispatch.service.OfferNotifier;
+import com.ridex.dispatch.repository.RideOfferRepository;
 
 /**
  * A driver taps Accept in the same instant the sweep expires their offer. Whichever wins, the

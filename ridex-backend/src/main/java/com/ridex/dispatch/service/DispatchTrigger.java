@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.service;
 
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.support.TransactionSynchronization;
@@ -6,6 +6,7 @@ import org.springframework.transaction.support.TransactionSynchronizationManager
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.dispatch.scheduler.DispatchSweep;
 
 /**
  * Starts the search once the ride is actually committed.

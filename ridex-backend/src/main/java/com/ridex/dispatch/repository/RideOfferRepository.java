@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.repository;
 
 import java.time.Instant;
 import java.util.List;
@@ -9,8 +9,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.dispatch.domain.OfferStatus;
-import com.ridex.dispatch.domain.RideOffer;
+import com.ridex.dispatch.enums.OfferStatus;
+import com.ridex.dispatch.entity.RideOffer;
 
 public interface RideOfferRepository extends JpaRepository<RideOffer, String> {
 

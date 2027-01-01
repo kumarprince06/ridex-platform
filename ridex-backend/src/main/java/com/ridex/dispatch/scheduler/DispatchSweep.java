@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.scheduler;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -10,7 +10,7 @@ import org.springframework.transaction.PlatformTransactionManager;
 import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionTemplate;
 
-import com.ridex.dispatch.domain.OfferStatus;
+import com.ridex.dispatch.enums.OfferStatus;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideRequest;
 import com.ridex.ride.domain.RideStatus;
@@ -19,6 +19,9 @@ import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
 import io.micrometer.core.instrument.Timer;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.dispatch.service.DispatchService;
+import com.ridex.dispatch.service.OfferNotifier;
+import com.ridex.dispatch.repository.RideOfferRepository;
 
 /**
  * Keeps searching rides moving.
@@ -104,7 +107,7 @@ public class DispatchSweep {
      * <p>The ride is locked before any offer is touched - the order accept() takes - so the two
      * queue on one row instead of deadlocking across two tables.
      */
-    void sweepRide(String rideId, Instant now) {
+    public void sweepRide(String rideId, Instant now) {
         perRide.executeWithoutResult(status ->
                 rideRequestRepository.lockIfSearching(rideId).ifPresent(ride -> {
                     // Marked before re-offering, or the ride still looks busy.

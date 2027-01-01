@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.controller;
 
 import java.security.Principal;
 
@@ -19,6 +19,7 @@ import com.ridex.shared.exception.DomainException;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.dispatch.service.DriverDutyService;
 
 /**
  * Location pings over the driver's open socket: SEND to /app/driver/location.

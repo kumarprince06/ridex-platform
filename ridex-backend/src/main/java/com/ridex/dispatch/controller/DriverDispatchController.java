@@ -1,4 +1,4 @@
-package com.ridex.dispatch;
+package com.ridex.dispatch.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,6 +16,8 @@ import com.ridex.platform.security.JwtPrincipal;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.dispatch.service.DispatchService;
+import com.ridex.dispatch.service.DriverDutyService;
 
 @Tag(name = "Dispatch (driver)")
 @RestController

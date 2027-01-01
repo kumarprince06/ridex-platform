@@ -20,7 +20,7 @@ import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.driver.domain.DriverProfile;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.payment.PaymentService;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideRequest;
 import com.ridex.ride.domain.RideStatus;

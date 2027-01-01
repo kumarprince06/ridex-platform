@@ -17,7 +17,7 @@ import com.ridex.driver.domain.DriverProfile;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.payment.PaymentService;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import com.ridex.pricing.PricingRuleRepository;
 import com.ridex.pricing.domain.Fare;
 import com.ridex.pricing.domain.FareCalculator;

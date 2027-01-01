@@ -1,4 +1,4 @@
-package com.ridex.points.domain;
+package com.ridex.points.entity;
 
 import java.time.Instant;
 
@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.points.enums.PointReason;
 
 /**
  * One movement of points. Append-only: a correction is another entry, never an edit.

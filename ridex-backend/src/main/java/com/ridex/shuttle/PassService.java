@@ -26,7 +26,7 @@ import com.ridex.shuttle.dto.PassResponse;
 
 import lombok.RequiredArgsConstructor;
 import com.ridex.admin.dto.PageResponse;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import com.ridex.shuttle.dto.AdminPassResponse;
 import com.ridex.shuttle.dto.RoutePassSummary;
 import java.util.Arrays;

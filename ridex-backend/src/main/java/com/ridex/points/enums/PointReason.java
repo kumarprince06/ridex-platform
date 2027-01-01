@@ -1,4 +1,4 @@
-package com.ridex.points.domain;
+package com.ridex.points.enums;
 
 /** Why points moved. Stored as the name, so entries are never renumbered. */
 public enum PointReason {

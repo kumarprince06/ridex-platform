@@ -1,4 +1,4 @@
-package com.ridex.points;
+package com.ridex.points.repository;
 
 import java.util.List;
 
@@ -6,7 +6,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.points.domain.PointEntry;
+import com.ridex.points.entity.PointEntry;
 
 public interface PointEntryRepository extends JpaRepository<PointEntry, String> {
 

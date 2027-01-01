@@ -1,4 +1,4 @@
-package com.ridex.points;
+package com.ridex.points.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,6 +12,7 @@ import com.ridex.points.dto.PointsBalanceResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.points.service.PointsService;
 
 /**
  * The rider's points wallet.

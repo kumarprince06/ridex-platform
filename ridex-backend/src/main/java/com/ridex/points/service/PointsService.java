@@ -1,4 +1,4 @@
-package com.ridex.points;
+package com.ridex.points.service;
 
 import java.security.SecureRandom;
 import java.time.Duration;
@@ -12,11 +12,11 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
-import com.ridex.points.domain.PointEntry;
-import com.ridex.points.domain.PointReason;
-import com.ridex.points.domain.Referral;
-import com.ridex.points.domain.ReferralRewardType;
-import com.ridex.points.domain.ReferralStatus;
+import com.ridex.points.entity.PointEntry;
+import com.ridex.points.enums.PointReason;
+import com.ridex.points.entity.Referral;
+import com.ridex.points.enums.ReferralRewardType;
+import com.ridex.points.enums.ReferralStatus;
 import com.ridex.points.dto.PointEntryResponse;
 import com.ridex.points.dto.PointsBalanceResponse;
 import com.ridex.shared.exception.ConflictException;
@@ -25,6 +25,8 @@ import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.points.repository.PointEntryRepository;
+import com.ridex.points.repository.ReferralRepository;
 
 /**
  * Loyalty points, and the referrals that award them.

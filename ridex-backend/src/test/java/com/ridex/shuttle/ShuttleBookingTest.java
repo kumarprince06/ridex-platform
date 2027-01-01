@@ -36,7 +36,7 @@ import com.ridex.payment.domain.PaymentMethod;
 import com.ridex.shuttle.dto.BookSeatRequest;
 import com.ridex.payment.PaymentRepository;
 import com.ridex.payment.PaymentWebhookService;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;

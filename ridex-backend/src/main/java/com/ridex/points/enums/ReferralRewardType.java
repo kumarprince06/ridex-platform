@@ -1,4 +1,4 @@
-package com.ridex.points.domain;
+package com.ridex.points.enums;
 
 /**
  * What a referral pays.

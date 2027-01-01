@@ -10,7 +10,7 @@ import com.ridex.notification.Notifier;
 import com.ridex.payment.domain.Payment;
 import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.payment.domain.Refund;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;

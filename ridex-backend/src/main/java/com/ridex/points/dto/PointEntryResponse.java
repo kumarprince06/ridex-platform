@@ -2,7 +2,7 @@ package com.ridex.points.dto;
 
 import java.time.Instant;
 
-import com.ridex.points.domain.PointReason;
+import com.ridex.points.enums.PointReason;
 
 public record PointEntryResponse(
         String id,

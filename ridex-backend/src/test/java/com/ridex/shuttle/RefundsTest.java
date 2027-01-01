@@ -24,7 +24,7 @@ import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.PaymentRepository;
 import com.ridex.payment.RefundService;
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;

@@ -1,4 +1,4 @@
-package com.ridex.points.domain;
+package com.ridex.points.enums;
 
 public enum ReferralStatus {
     // Signed up with the code, has not ridden yet. Nothing is paid at this stage.

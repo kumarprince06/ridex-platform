@@ -1,4 +1,4 @@
-package com.ridex.points.domain;
+package com.ridex.points.entity;
 
 import java.time.Instant;
 
@@ -8,6 +8,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.points.enums.ReferralRewardType;
+import com.ridex.points.enums.ReferralStatus;
 
 @Getter
 @Setter

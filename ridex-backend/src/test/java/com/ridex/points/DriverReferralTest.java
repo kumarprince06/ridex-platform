@@ -14,8 +14,11 @@ import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
-import com.ridex.points.domain.ReferralRewardType;
-import com.ridex.points.domain.ReferralStatus;
+import com.ridex.points.enums.ReferralRewardType;
+import com.ridex.points.enums.ReferralStatus;
+import com.ridex.points.repository.PointEntryRepository;
+import com.ridex.points.service.PointsService;
+import com.ridex.points.repository.ReferralRepository;
 
 /**
  * Driver referrals pay cash, riders' pay points, and the cash bar is deliberately much higher.

@@ -20,7 +20,7 @@ import com.ridex.payment.CancellationSettlement;
 import com.ridex.payment.OutstandingPayments;
 import com.ridex.payment.PaymentService;
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.points.PointsService;
+import com.ridex.points.service.PointsService;
 import com.ridex.pricing.FareEstimateRepository;
 import com.ridex.pricing.domain.FareEstimate;
 import com.ridex.pricing.dto.FareLineResponse;

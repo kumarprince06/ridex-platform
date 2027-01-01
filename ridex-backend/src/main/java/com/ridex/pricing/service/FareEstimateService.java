@@ -1,4 +1,4 @@
-package com.ridex.pricing;
+package com.ridex.pricing.service;
 
 import java.math.BigDecimal;
 import java.time.Duration;
@@ -11,7 +11,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.maps.MapsService;
 import com.ridex.maps.domain.RouteEstimate;
-import com.ridex.pricing.domain.*;
+import com.ridex.pricing.entity.*;
+import com.ridex.pricing.enums.*;
+import com.ridex.pricing.model.*;
 import com.ridex.pricing.dto.EstimateOptionResponse;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.pricing.dto.FareLineResponse;
@@ -20,6 +22,9 @@ import com.ridex.rider.entity.RiderProfile;
 
 import com.ridex.shared.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import com.ridex.pricing.repository.FareEstimateRepository;
+import com.ridex.pricing.repository.PricingRuleRepository;
+import com.ridex.pricing.repository.RideTypeRepository;
 
 @Service
 @RequiredArgsConstructor

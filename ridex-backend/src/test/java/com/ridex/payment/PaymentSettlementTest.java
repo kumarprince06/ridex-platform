@@ -47,7 +47,7 @@ import com.ridex.payment.domain.Payment;
 import com.ridex.payment.domain.PaymentMethod;
 import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.points.service.PointsService;
-import com.ridex.pricing.FareEstimateService;
+import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.ride.RideRequestService;
 import com.ridex.ride.dto.CreateRideRequest;

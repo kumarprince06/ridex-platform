@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.service;
 
 import java.math.BigDecimal;
 import java.math.RoundingMode;
@@ -6,6 +6,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.ridex.shared.money.Money;
+import com.ridex.pricing.model.Fare;
+import com.ridex.pricing.model.FareLine;
+import com.ridex.pricing.enums.FareLineType;
+import com.ridex.pricing.model.FareRates;
 
 /**
  * Turns a distance and a duration into a fare.

@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;

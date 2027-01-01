@@ -23,11 +23,13 @@ import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
 import com.ridex.maps.MapsService;
 import com.ridex.maps.domain.RouteEstimate;
-import com.ridex.pricing.domain.FareEstimate;
-import com.ridex.pricing.domain.FareLineType;
+import com.ridex.pricing.entity.FareEstimate;
+import com.ridex.pricing.enums.FareLineType;
 import com.ridex.pricing.dto.EstimateOptionResponse;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.rider.service.RiderProfileService;
+import com.ridex.pricing.repository.FareEstimateRepository;
+import com.ridex.pricing.service.FareEstimateService;
 
 // Against the real schema and the seeded rates, with only the billed maps call stubbed.
 @IntegrationTest

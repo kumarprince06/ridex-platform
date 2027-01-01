@@ -1,4 +1,4 @@
-package com.ridex.pricing;
+package com.ridex.pricing.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -19,6 +19,7 @@ import com.ridex.pricing.dto.EstimateRequest;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.pricing.service.FareEstimateService;
 
 @Tag(name = "Rides")
 @RestController

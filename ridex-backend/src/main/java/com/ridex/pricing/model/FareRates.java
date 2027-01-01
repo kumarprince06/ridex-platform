@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.model;
 
 import java.math.BigDecimal;
 import java.util.Currency;

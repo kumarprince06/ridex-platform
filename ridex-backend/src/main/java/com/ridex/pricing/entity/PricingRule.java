@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -11,6 +11,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.pricing.model.FareRates;
 
 /** A row of rates. {@link FareRates} is the value the calculator works with. */
 @Getter

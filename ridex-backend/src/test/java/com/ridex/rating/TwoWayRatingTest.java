@@ -30,7 +30,7 @@ import com.ridex.driver.domain.DriverProfile;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.maps.MapsService;
 import com.ridex.maps.domain.RouteEstimate;
-import com.ridex.pricing.FareEstimateService;
+import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.rating.dto.RateRideRequest;
 import com.ridex.ride.RideRequestService;

@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.entity;
 
 import java.time.Instant;
 
@@ -8,6 +8,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.pricing.enums.FareLineType;
 
 /** One component of a quoted fare. Append-only: a correction is another line, never an edit. */
 @Getter

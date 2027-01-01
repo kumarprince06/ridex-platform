@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ridex.admin.dto.AdminTripDetailResponse;
 import com.ridex.admin.dto.AdminTripResponse;
 import com.ridex.admin.dto.PageResponse;
-import com.ridex.pricing.domain.FareLine;
+import com.ridex.pricing.model.FareLine;
 import com.ridex.pricing.dto.FareLineResponse;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideStatus;

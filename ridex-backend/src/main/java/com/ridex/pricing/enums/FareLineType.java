@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.enums;
 
 // The vocabulary of a fare. Adding a kind of charge means adding a value here, not a column.
 public enum FareLineType {

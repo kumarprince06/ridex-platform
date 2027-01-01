@@ -1,4 +1,4 @@
-package com.ridex.pricing;
+package com.ridex.pricing.repository;
 
 import java.time.Instant;
 import java.util.Optional;
@@ -7,7 +7,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.pricing.domain.PricingRule;
+import com.ridex.pricing.entity.PricingRule;
 
 public interface PricingRuleRepository extends JpaRepository<PricingRule, String> {
 

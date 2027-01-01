@@ -4,8 +4,8 @@ import java.math.BigDecimal;
 import java.time.Instant;
 
 import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.pricing.domain.FareEstimate;
-import com.ridex.pricing.domain.RideType;
+import com.ridex.pricing.entity.FareEstimate;
+import com.ridex.pricing.entity.RideType;
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.util.UlidGenerator;
 

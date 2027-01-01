@@ -1,4 +1,4 @@
-package com.ridex.pricing.domain;
+package com.ridex.pricing.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -9,6 +9,11 @@ import java.util.Currency;
 import org.junit.jupiter.api.Test;
 
 import com.ridex.shared.money.Money;
+import com.ridex.pricing.model.Fare;
+import com.ridex.pricing.service.FareCalculator;
+import com.ridex.pricing.model.FareLine;
+import com.ridex.pricing.enums.FareLineType;
+import com.ridex.pricing.model.FareRates;
 
 class FareCalculatorTest {
 

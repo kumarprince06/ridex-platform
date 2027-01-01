@@ -8,7 +8,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
-import com.ridex.pricing.RideFareService;
+import com.ridex.pricing.service.RideFareService;
 import com.ridex.pricing.dto.RideTypeFareRequest;
 import com.ridex.pricing.dto.RideTypeFareResponse;
 

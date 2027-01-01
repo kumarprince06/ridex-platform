@@ -1,4 +1,4 @@
-package com.ridex.pricing;
+package com.ridex.pricing.service;
 
 import java.time.Instant;
 import java.util.List;
@@ -6,14 +6,16 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.pricing.domain.PricingRule;
-import com.ridex.pricing.domain.RideType;
+import com.ridex.pricing.entity.PricingRule;
+import com.ridex.pricing.entity.RideType;
 import com.ridex.pricing.dto.RideTypeFareRequest;
 import com.ridex.pricing.dto.RideTypeFareResponse;
 import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;
 import java.util.Comparator;
+import com.ridex.pricing.repository.PricingRuleRepository;
+import com.ridex.pricing.repository.RideTypeRepository;
 
 /**
  * Cab fares as operations changes them. A change never edits the rule in force: it closes it and

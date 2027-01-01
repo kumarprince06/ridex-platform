@@ -2,7 +2,7 @@ package com.ridex.trip.domain;
 
 import java.time.Instant;
 
-import com.ridex.pricing.domain.FareLineType;
+import com.ridex.pricing.enums.FareLineType;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.*;

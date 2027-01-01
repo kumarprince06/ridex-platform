@@ -38,7 +38,7 @@ import com.ridex.payment.PaymentProvider;
 import com.ridex.payment.PaymentProvider.ProviderPayment;
 import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.domain.LedgerAccountType;
-import com.ridex.pricing.FareEstimateService;
+import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.RideRequestService;

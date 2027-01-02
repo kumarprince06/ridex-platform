@@ -3,7 +3,7 @@ package com.ridex.payment.domain;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.shared.util.UlidGenerator;
 import com.ridex.trip.entity.Trip;
 

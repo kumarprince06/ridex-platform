@@ -19,7 +19,7 @@ import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
-import com.ridex.driver.DriverProfileService;
+import com.ridex.driver.service.DriverProfileService;
 import com.ridex.notification.OutboxRepository;
 import com.ridex.payment.PaymentProviders;
 import com.ridex.payment.domain.PaymentMethod;

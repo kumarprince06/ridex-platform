@@ -8,8 +8,8 @@ import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ForbiddenException;
 import com.ridex.shared.exception.NotFoundException;

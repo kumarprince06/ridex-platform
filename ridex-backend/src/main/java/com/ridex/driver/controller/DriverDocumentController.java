@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -12,11 +12,12 @@ import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.ridex.driver.domain.DriverDocumentType;
+import com.ridex.driver.enums.DriverDocumentType;
 import com.ridex.driver.dto.DriverDocumentResponse;
 import com.ridex.platform.security.JwtPrincipal;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.driver.service.DriverDocumentService;
 
 @Tag(name = "Driver documents")
 @RestController

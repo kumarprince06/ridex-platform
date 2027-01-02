@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.controller;
 
 import com.ridex.rating.service.RatingService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -34,6 +34,8 @@ import com.ridex.driver.dto.UpdateDriverProfileRequest;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.driver.service.DriverOnboardingService;
+import com.ridex.driver.service.DriverProfileService;
 
 @Tag(name = "Driver profile")
 @RestController

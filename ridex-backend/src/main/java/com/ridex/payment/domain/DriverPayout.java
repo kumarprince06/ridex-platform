@@ -2,7 +2,7 @@ package com.ridex.payment.domain;
 
 import java.time.Instant;
 
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.*;

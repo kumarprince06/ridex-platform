@@ -16,6 +16,7 @@ import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
 import com.ridex.driver.dto.PayoutAccountRequest;
 import com.ridex.shared.exception.NotFoundException;
+import com.ridex.driver.service.DriverProfileService;
 
 /** Where a driver's money goes, and what the platform will say about it. */
 @IntegrationTest

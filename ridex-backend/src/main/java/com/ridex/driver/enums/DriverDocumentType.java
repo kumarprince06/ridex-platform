@@ -1,4 +1,4 @@
-package com.ridex.driver.domain;
+package com.ridex.driver.enums;
 
 public enum DriverDocumentType {
 

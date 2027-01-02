@@ -1,4 +1,4 @@
-package com.ridex.driver.domain;
+package com.ridex.driver.enums;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -9,6 +9,8 @@ import java.util.Set;
 import org.junit.jupiter.api.Test;
 
 import com.ridex.shared.exception.ConflictException;
+import com.ridex.driver.enums.DriverOnboardingStatus;
+import com.ridex.driver.entity.DriverProfile;
 
 class DriverOnboardingStatusTest {
 

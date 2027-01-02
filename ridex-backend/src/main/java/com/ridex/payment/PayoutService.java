@@ -9,8 +9,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.payment.domain.DriverEarning;
 import com.ridex.payment.domain.DriverPayout;
 import com.ridex.payment.domain.LedgerAccountType;

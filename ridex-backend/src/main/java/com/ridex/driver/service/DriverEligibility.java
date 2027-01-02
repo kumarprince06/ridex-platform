@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.service;
 
 import org.springframework.stereotype.Component;
 
@@ -6,6 +6,7 @@ import com.ridex.vehicle.service.VehicleService;
 import com.ridex.wallet.service.DriverWalletService;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.driver.repository.DriverProfileRepository;
 
 /**
  * The one answer to "may this driver carry a passenger right now".

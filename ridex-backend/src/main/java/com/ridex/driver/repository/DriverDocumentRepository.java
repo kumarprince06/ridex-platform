@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.repository;
 
 import java.time.Instant;
 import java.util.List;
@@ -8,9 +8,9 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.driver.domain.DriverDocument;
-import com.ridex.driver.domain.DriverDocumentStatus;
-import com.ridex.driver.domain.DriverDocumentType;
+import com.ridex.driver.entity.DriverDocument;
+import com.ridex.driver.enums.DriverDocumentStatus;
+import com.ridex.driver.enums.DriverDocumentType;
 
 public interface DriverDocumentRepository extends JpaRepository<DriverDocument, String> {
 
@@ -26,7 +26,7 @@ public interface DriverDocumentRepository extends JpaRepository<DriverDocument, 
      */
     @Query("""
             SELECT d FROM DriverDocument d
-            WHERE d.status = com.ridex.driver.domain.DriverDocumentStatus.APPROVED
+            WHERE d.status = com.ridex.driver.enums.DriverDocumentStatus.APPROVED
               AND d.expiresAt IS NOT NULL
               AND d.expiresAt <= :now
             """)

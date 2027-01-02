@@ -24,7 +24,7 @@ import com.ridex.auth.domain.AppContext;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
-import com.ridex.driver.DriverProfileService;
+import com.ridex.driver.service.DriverProfileService;
 import com.ridex.platform.security.JwtService;
 
 /**

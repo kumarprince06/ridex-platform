@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.service;
 
 import java.time.Instant;
 import java.util.Arrays;
@@ -10,10 +10,10 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import com.ridex.auth.UserRepository;
-import com.ridex.driver.domain.DriverDocument;
-import com.ridex.driver.domain.DriverDocumentStatus;
-import com.ridex.driver.domain.DriverDocumentType;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.entity.DriverDocument;
+import com.ridex.driver.enums.DriverDocumentStatus;
+import com.ridex.driver.enums.DriverDocumentType;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.driver.dto.DriverDocumentResponse;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
@@ -22,6 +22,8 @@ import com.ridex.shared.exception.ValidationException;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.driver.repository.DriverDocumentRepository;
+import com.ridex.driver.repository.DriverProfileRepository;
 
 @Slf4j
 @Service

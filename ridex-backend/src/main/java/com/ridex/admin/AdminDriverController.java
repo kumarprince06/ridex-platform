@@ -12,8 +12,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.ResponseEntity;
 
-import com.ridex.driver.DriverDocumentService;
-import com.ridex.driver.DriverOnboardingService;
+import com.ridex.driver.service.DriverDocumentService;
+import com.ridex.driver.service.DriverOnboardingService;
 import com.ridex.driver.dto.DriverDocumentResponse;
 import com.ridex.driver.dto.OnboardingResponse;
 import com.ridex.driver.dto.ReviewDecisionRequest;

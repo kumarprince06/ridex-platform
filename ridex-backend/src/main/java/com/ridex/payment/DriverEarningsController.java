@@ -9,7 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import com.ridex.driver.DriverProfileRepository;
+import com.ridex.driver.repository.DriverProfileRepository;
 import java.util.List;
 
 import com.ridex.payment.dto.EarningsResponse;

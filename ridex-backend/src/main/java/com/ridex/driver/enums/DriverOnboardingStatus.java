@@ -1,4 +1,4 @@
-package com.ridex.driver.domain;
+package com.ridex.driver.enums;
 
 import java.util.EnumSet;
 import java.util.Set;

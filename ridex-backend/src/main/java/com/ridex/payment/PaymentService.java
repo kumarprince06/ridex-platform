@@ -9,7 +9,7 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.DriverProfileRepository;
+import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.payment.domain.*;
 import com.ridex.payment.dto.EarningLineResponse;
 import com.ridex.payment.dto.EarningsResponse;

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.PathVariable;
 
 import com.ridex.admin.dto.*;
-import com.ridex.driver.domain.DriverOnboardingStatus;
+import com.ridex.driver.enums.DriverOnboardingStatus;
 import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.ride.enums.RideStatus;
 

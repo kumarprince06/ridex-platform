@@ -7,7 +7,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.DriverProfileRepository;
+import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.payment.LedgerService;
 import com.ridex.payment.PaymentProvider;
 import com.ridex.payment.PaymentProviders;

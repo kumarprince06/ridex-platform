@@ -1,13 +1,14 @@
-package com.ridex.driver;
+package com.ridex.driver.service;
 
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.vehicle.repository.DriverVehicleRepository;
 import com.ridex.vehicle.entity.DriverVehicle;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.driver.repository.DriverProfileRepository;
 
 /**
  * Who is driving, and what they are driving, in the words a passenger uses.

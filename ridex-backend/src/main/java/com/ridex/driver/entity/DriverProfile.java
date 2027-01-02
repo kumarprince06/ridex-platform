@@ -1,4 +1,4 @@
-package com.ridex.driver.domain;
+package com.ridex.driver.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -24,6 +24,7 @@ import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.driver.enums.DriverOnboardingStatus;
 
 @Getter
 @Setter

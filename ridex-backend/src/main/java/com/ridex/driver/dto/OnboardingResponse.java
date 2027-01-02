@@ -2,7 +2,7 @@ package com.ridex.driver.dto;
 
 import java.time.Instant;
 
-import com.ridex.driver.domain.DriverOnboardingStatus;
+import com.ridex.driver.enums.DriverOnboardingStatus;
 
 public record OnboardingResponse(
         String driverId,

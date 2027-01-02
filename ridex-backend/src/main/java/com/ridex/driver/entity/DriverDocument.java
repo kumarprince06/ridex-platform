@@ -1,4 +1,4 @@
-package com.ridex.driver.domain;
+package com.ridex.driver.entity;
 
 import java.time.Instant;
 
@@ -20,6 +20,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.driver.enums.DriverDocumentStatus;
+import com.ridex.driver.enums.DriverDocumentType;
 
 /**
  * A KYC document submitted by a driver. Only the storage key is held - the file itself lives in

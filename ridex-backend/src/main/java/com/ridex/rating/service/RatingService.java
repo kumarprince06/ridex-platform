@@ -9,8 +9,8 @@ import com.ridex.rating.repository.RideRatingRepository;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.entity.DriverProfile;
 import java.util.List;
 
 import com.ridex.rating.dto.DriverRatingResponse;

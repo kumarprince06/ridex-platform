@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.service;
 
 import java.time.Instant;
 import java.util.List;
@@ -8,10 +8,10 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
-import com.ridex.driver.domain.DriverOnboardingStatus;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.enums.DriverOnboardingStatus;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.driver.dto.OnboardingResponse;
-import com.ridex.driver.domain.DriverDocumentType;
+import com.ridex.driver.enums.DriverDocumentType;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
@@ -19,6 +19,7 @@ import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.driver.repository.DriverProfileRepository;
 
 @Service
 @RequiredArgsConstructor

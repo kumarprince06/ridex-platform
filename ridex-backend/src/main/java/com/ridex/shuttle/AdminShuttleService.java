@@ -15,7 +15,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.admin.dto.AdminDepartureResponse;
-import com.ridex.driver.DriverEligibility;
+import com.ridex.driver.service.DriverEligibility;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;

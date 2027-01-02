@@ -26,7 +26,7 @@ import com.ridex.auth.dto.LoginRequest;
 import com.ridex.auth.dto.LoginResponse;
 import com.ridex.auth.dto.LogoutRequest;
 import com.ridex.auth.dto.RegisterRequest;
-import com.ridex.driver.DriverProfileService;
+import com.ridex.driver.service.DriverProfileService;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.platform.ratelimit.RateLimiter;

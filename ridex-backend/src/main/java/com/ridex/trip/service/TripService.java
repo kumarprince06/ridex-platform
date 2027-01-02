@@ -12,8 +12,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.payment.PaymentService;

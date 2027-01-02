@@ -11,10 +11,10 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.dispatch.service.DispatchTrigger;
-import com.ridex.driver.DriverCard;
+import com.ridex.driver.service.DriverCard;
 import com.ridex.shared.exception.ForbiddenException;
 import com.ridex.notification.Notifier;
-import com.ridex.driver.DriverProfileRepository;
+import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.payment.CancellationSettlement;
 import com.ridex.payment.OutstandingPayments;

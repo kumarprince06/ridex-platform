@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.service;
 
 import java.time.Instant;
 import java.util.Locale;
@@ -8,7 +8,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.auth.UserIdentityService;
 import com.ridex.auth.domain.User;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.driver.dto.DriverProfileResponse;
 import com.ridex.driver.dto.PayoutAccountRequest;
 import com.ridex.driver.dto.PayoutAccountResponse;
@@ -16,6 +16,7 @@ import com.ridex.driver.dto.UpdateDriverProfileRequest;
 
 import com.ridex.shared.exception.NotFoundException;
 import lombok.RequiredArgsConstructor;
+import com.ridex.driver.repository.DriverProfileRepository;
 
 @Service
 @RequiredArgsConstructor

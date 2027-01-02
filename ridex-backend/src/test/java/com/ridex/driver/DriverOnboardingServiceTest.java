@@ -17,14 +17,18 @@ import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
-import com.ridex.driver.domain.DriverDocumentType;
-import com.ridex.driver.domain.DriverOnboardingStatus;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.enums.DriverDocumentType;
+import com.ridex.driver.enums.DriverOnboardingStatus;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.vehicle.service.VehicleService;
 import com.ridex.vehicle.enums.VehicleType;
 import com.ridex.vehicle.dto.AddVehicleRequest;
 import com.ridex.shared.exception.ConflictException;
+import com.ridex.driver.service.DriverDocumentService;
+import com.ridex.driver.service.DriverOnboardingService;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.service.DriverProfileService;
 
 @IntegrationTest
 @Transactional

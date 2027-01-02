@@ -7,9 +7,9 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.dispatch.dto.DutyRequest;
 import com.ridex.dispatch.dto.LocationRequest;
-import com.ridex.driver.DriverEligibility;
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.domain.DriverProfile;
+import com.ridex.driver.service.DriverEligibility;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.entity.DriverProfile;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;

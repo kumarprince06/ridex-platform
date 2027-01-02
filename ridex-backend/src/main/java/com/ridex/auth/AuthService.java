@@ -37,7 +37,7 @@ import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
 import com.ridex.auth.domain.UserToken;
-import com.ridex.driver.DriverProfileService;
+import com.ridex.driver.service.DriverProfileService;
 import com.ridex.notification.DeliveryChannel;
 import com.ridex.notification.Notifier;
 import com.ridex.platform.ratelimit.RateLimiter;

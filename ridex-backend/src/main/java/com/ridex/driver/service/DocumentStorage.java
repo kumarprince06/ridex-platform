@@ -1,4 +1,4 @@
-package com.ridex.driver;
+package com.ridex.driver.service;
 
 import java.io.IOException;
 import java.io.InputStream;

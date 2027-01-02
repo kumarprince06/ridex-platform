@@ -11,7 +11,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.UserRole;
-import com.ridex.ride.RideRequestRepository;
+import com.ridex.ride.repository.RideRequestRepository;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.support.entity.*;

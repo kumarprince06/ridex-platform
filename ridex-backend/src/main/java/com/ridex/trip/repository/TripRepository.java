@@ -5,7 +5,7 @@ import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.trip.entity.Trip;
 
 public interface TripRepository extends JpaRepository<Trip, String> {

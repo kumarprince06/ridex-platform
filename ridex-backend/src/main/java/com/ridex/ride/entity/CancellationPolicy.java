@@ -1,4 +1,4 @@
-package com.ridex.ride.domain;
+package com.ridex.ride.entity;
 
 import java.time.Instant;
 import java.util.Currency;
@@ -10,6 +10,8 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.ride.enums.CancelledBy;
+import com.ridex.ride.enums.RideStatus;
 
 /** What cancelling costs, given who cancelled and from which state. Data, not if-statements. */
 @Getter

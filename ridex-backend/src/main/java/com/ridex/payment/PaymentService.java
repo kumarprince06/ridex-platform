@@ -16,7 +16,7 @@ import com.ridex.payment.dto.EarningsResponse;
 import com.ridex.payment.dto.PaymentResponse;
 import com.ridex.payment.dto.RidePaymentResponse;
 import com.ridex.platform.settings.SettingsService;
-import com.ridex.ride.domain.RideRequest;
+import com.ridex.ride.entity.RideRequest;
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;

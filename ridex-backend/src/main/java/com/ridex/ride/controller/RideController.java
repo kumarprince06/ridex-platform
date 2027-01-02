@@ -1,4 +1,4 @@
-package com.ridex.ride;
+package com.ridex.ride.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -15,7 +15,7 @@ import com.ridex.payment.dto.RidePaymentResponse;
 import com.ridex.platform.security.JwtPrincipal;
 import com.ridex.rating.service.RatingService;
 import com.ridex.rating.dto.RateRideRequest;
-import com.ridex.ride.domain.CancelledBy;
+import com.ridex.ride.enums.CancelledBy;
 import com.ridex.ride.dto.CancelRideRequest;
 import com.ridex.ride.dto.CancellationQuote;
 import com.ridex.ride.dto.CancellationReasonResponse;
@@ -26,6 +26,7 @@ import com.ridex.trip.dto.FareComparisonResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.ride.service.RideRequestService;
 
 @Tag(name = "Rides")
 @RestController

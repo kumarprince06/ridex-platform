@@ -3,7 +3,7 @@ package com.ridex.dispatch.entity;
 import java.time.Instant;
 
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.ride.domain.RideRequest;
+import com.ridex.ride.entity.RideRequest;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.*;

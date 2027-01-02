@@ -1,4 +1,4 @@
-package com.ridex.ride;
+package com.ridex.ride.service;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -8,8 +8,8 @@ import java.util.Set;
 import org.springframework.stereotype.Component;
 
 import com.ridex.platform.settings.SettingsService;
-import com.ridex.ride.domain.CancellationReason;
-import com.ridex.ride.domain.RideRequest;
+import com.ridex.ride.enums.CancellationReason;
+import com.ridex.ride.entity.RideRequest;
 
 import lombok.RequiredArgsConstructor;
 

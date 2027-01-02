@@ -1,4 +1,4 @@
-package com.ridex.ride.domain;
+package com.ridex.ride.enums;
 
 import java.util.EnumSet;
 import java.util.Map;

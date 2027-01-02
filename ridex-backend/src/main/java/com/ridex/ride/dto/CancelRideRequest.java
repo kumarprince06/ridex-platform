@@ -1,6 +1,6 @@
 package com.ridex.ride.dto;
 
-import com.ridex.ride.domain.CancellationReason;
+import com.ridex.ride.enums.CancellationReason;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;

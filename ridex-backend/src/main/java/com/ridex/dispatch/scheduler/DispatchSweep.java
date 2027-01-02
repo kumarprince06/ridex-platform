@@ -11,9 +11,9 @@ import org.springframework.transaction.TransactionDefinition;
 import org.springframework.transaction.support.TransactionTemplate;
 
 import com.ridex.dispatch.enums.OfferStatus;
-import com.ridex.ride.RideRequestRepository;
-import com.ridex.ride.domain.RideRequest;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.repository.RideRequestRepository;
+import com.ridex.ride.entity.RideRequest;
+import com.ridex.ride.enums.RideStatus;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;

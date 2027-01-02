@@ -1,4 +1,4 @@
-package com.ridex.ride.domain;
+package com.ridex.ride.enums;
 
 public enum CancelledBy {
     RIDER,

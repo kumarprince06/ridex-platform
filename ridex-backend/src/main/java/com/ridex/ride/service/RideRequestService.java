@@ -1,4 +1,4 @@
-package com.ridex.ride;
+package com.ridex.ride.service;
 
 import java.time.Instant;
 import java.time.ZoneId;
@@ -24,10 +24,10 @@ import com.ridex.points.service.PointsService;
 import com.ridex.pricing.repository.FareEstimateRepository;
 import com.ridex.pricing.entity.FareEstimate;
 import com.ridex.pricing.dto.FareLineResponse;
-import com.ridex.ride.domain.CancellationReason;
-import com.ridex.ride.domain.CancelledBy;
-import com.ridex.ride.domain.RideRequest;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.CancellationReason;
+import com.ridex.ride.enums.CancelledBy;
+import com.ridex.ride.entity.RideRequest;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.ride.dto.CancelRideRequest;
 import com.ridex.ride.dto.CancellationQuote;
 import com.ridex.ride.dto.CancellationReasonResponse;
@@ -47,6 +47,8 @@ import com.ridex.trip.entity.Trip;
 import lombok.RequiredArgsConstructor;
 import java.time.format.DateTimeFormatter;
 import org.springframework.beans.factory.annotation.Value;
+import com.ridex.ride.repository.CancellationPolicyRepository;
+import com.ridex.ride.repository.RideRequestRepository;
 
 @Service
 @RequiredArgsConstructor

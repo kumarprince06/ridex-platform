@@ -49,7 +49,7 @@ import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.points.service.PointsService;
 import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.ride.RideRequestService;
+import com.ridex.ride.service.RideRequestService;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ProviderUnavailableException;

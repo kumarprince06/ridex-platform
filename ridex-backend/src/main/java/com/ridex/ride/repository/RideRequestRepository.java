@@ -1,4 +1,4 @@
-package com.ridex.ride;
+package com.ridex.ride.repository;
 
 import java.time.Instant;
 import java.util.List;
@@ -11,8 +11,8 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.ride.domain.RideRequest;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.entity.RideRequest;
+import com.ridex.ride.enums.RideStatus;
 
 public interface RideRequestRepository extends JpaRepository<RideRequest, String> {
 

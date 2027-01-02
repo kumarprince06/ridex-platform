@@ -42,7 +42,7 @@ import com.ridex.maps.model.RouteEstimate;
 import com.ridex.platform.security.JwtPrincipal;
 import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.ride.RideRequestService;
+import com.ridex.ride.service.RideRequestService;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.trip.service.TripLocationBroadcaster;

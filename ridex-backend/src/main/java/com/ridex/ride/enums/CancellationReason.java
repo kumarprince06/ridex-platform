@@ -1,4 +1,4 @@
-package com.ridex.ride.domain;
+package com.ridex.ride.enums;
 
 /**
  * Why a rider cancelled, as a code rather than free text.

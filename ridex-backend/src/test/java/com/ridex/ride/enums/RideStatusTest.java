@@ -1,4 +1,4 @@
-package com.ridex.ride.domain;
+package com.ridex.ride.enums;
 
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
@@ -6,6 +6,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import org.junit.jupiter.api.Test;
 
 import com.ridex.shared.exception.ConflictException;
+import com.ridex.ride.enums.RideStatus;
 
 class RideStatusTest {
 

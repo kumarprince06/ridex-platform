@@ -4,7 +4,7 @@ import java.time.Instant;
 import java.util.List;
 
 import com.ridex.pricing.dto.FareLineResponse;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.RideStatus;
 
 public record RideResponse(
         String id,

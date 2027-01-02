@@ -15,9 +15,9 @@ import java.util.List;
 
 import com.ridex.rating.dto.DriverRatingResponse;
 import com.ridex.rating.dto.RateRideRequest;
-import com.ridex.ride.RideRequestRepository;
-import com.ridex.ride.domain.RideRequest;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.repository.RideRequestRepository;
+import com.ridex.ride.entity.RideRequest;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.exception.ConflictException;

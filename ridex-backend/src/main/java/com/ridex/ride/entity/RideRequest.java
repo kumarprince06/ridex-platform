@@ -1,4 +1,4 @@
-package com.ridex.ride.domain;
+package com.ridex.ride.entity;
 
 import java.math.BigDecimal;
 import java.time.Instant;
@@ -13,6 +13,9 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.ride.enums.CancellationReason;
+import com.ridex.ride.enums.CancelledBy;
+import com.ridex.ride.enums.RideStatus;
 
 @Getter
 @Setter

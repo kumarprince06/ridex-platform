@@ -2,7 +2,7 @@ package com.ridex.trip.entity;
 
 import java.time.Instant;
 
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.*;

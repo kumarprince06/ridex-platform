@@ -22,8 +22,8 @@ import java.util.List;
 import com.ridex.driver.dto.DriverProfileResponse;
 import com.ridex.rating.dto.DriverRatingResponse;
 import com.ridex.rating.dto.RateRideRequest;
-import com.ridex.ride.domain.CancellationReason;
-import com.ridex.ride.domain.CancelledBy;
+import com.ridex.ride.enums.CancellationReason;
+import com.ridex.ride.enums.CancelledBy;
 import com.ridex.ride.dto.CancelRideRequest;
 import com.ridex.ride.dto.CancellationReasonResponse;
 import com.ridex.ride.dto.DriverCancellationQuote;
@@ -45,7 +45,7 @@ import lombok.RequiredArgsConstructor;
 public class DriverController {
 
     private final DriverProfileService driverProfileService;
-    private final com.ridex.ride.RideRequestService rideRequestService;
+    private final com.ridex.ride.service.RideRequestService rideRequestService;
     private final RatingService ratingService;
     private final DriverOnboardingService driverOnboardingService;
 

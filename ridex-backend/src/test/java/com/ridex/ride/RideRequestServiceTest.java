@@ -26,14 +26,15 @@ import com.ridex.pricing.repository.FareEstimateRepository;
 import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.entity.FareEstimate;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.ride.domain.RideStatus;
-import com.ridex.ride.domain.CancellationReason;
+import com.ridex.ride.enums.RideStatus;
+import com.ridex.ride.enums.CancellationReason;
 import com.ridex.ride.dto.CancelRideRequest;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.ride.dto.RideResponse;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
+import com.ridex.ride.service.RideRequestService;
 
 @IntegrationTest
 @Transactional

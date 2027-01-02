@@ -2,7 +2,7 @@ package com.ridex.admin.dto;
 
 import java.time.Instant;
 
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.RideStatus;
 
 public record AdminTripResponse(
         String rideId,

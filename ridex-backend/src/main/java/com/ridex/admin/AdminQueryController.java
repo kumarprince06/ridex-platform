@@ -18,7 +18,7 @@ import org.springframework.web.bind.annotation.PathVariable;
 import com.ridex.admin.dto.*;
 import com.ridex.driver.domain.DriverOnboardingStatus;
 import com.ridex.payment.domain.PaymentStatus;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.RideStatus;
 
 import lombok.RequiredArgsConstructor;
 import com.ridex.admin.dto.StaffResponse;

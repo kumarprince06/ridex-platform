@@ -5,7 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import com.ridex.driver.domain.DriverProfile;
-import com.ridex.ride.domain.RideRequest;
+import com.ridex.ride.entity.RideRequest;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.*;

@@ -21,9 +21,9 @@ import com.ridex.driver.domain.DriverProfile;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.payment.PaymentService;
 import com.ridex.points.service.PointsService;
-import com.ridex.ride.RideRequestRepository;
-import com.ridex.ride.domain.RideRequest;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.repository.RideRequestRepository;
+import com.ridex.ride.entity.RideRequest;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.shared.exception.NotFoundException;
 

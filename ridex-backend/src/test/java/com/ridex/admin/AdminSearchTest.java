@@ -15,6 +15,7 @@ import com.ridex.auth.enums.UserStatus;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shuttle.AdminShuttleService;
 import com.ridex.shuttle.dto.RouteRequest;
+import com.ridex.admin.service.AdminSearch;
 
 @IntegrationTest
 class AdminSearchTest {

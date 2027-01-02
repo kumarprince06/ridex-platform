@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,6 +23,13 @@ import com.ridex.ride.enums.RideStatus;
 import lombok.RequiredArgsConstructor;
 import com.ridex.admin.dto.StaffResponse;
 import com.ridex.admin.dto.SearchHit;
+import com.ridex.admin.repository.AdminMoneyQueries;
+import com.ridex.admin.repository.AdminOverviewQueries;
+import com.ridex.admin.repository.AdminPeopleQueries;
+import com.ridex.admin.repository.AdminRideQueries;
+import com.ridex.admin.service.AdminSearch;
+import com.ridex.admin.service.Audited;
+import com.ridex.admin.service.StaffService;
 
 /**
  * Read-only operations views.

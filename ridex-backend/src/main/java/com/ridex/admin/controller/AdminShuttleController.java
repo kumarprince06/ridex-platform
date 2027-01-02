@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -27,6 +27,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import com.ridex.shuttle.dto.PassPricingRequest;
 import com.ridex.shuttle.dto.PassPricingResponse;
+import com.ridex.admin.service.Audited;
 
 /**
  * Shuttle routes, for operations.

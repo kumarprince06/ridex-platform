@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.service;
 
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
@@ -10,15 +10,15 @@ import org.springframework.data.domain.Sort;
  * eventually runs against every trip ever taken, and a cap enforced in four services is a cap that
  * is missing from the fifth.
  */
-final class AdminPaging {
+public final class AdminPaging {
 
     private static final int MAX_PAGE_SIZE = 100;
 
-    static PageRequest of(int page, int size, String sortBy) {
+    public static PageRequest of(int page, int size, String sortBy) {
         return PageRequest.of(Math.max(0, page), clamp(size), Sort.by(sortBy).descending());
     }
 
-    static PageRequest of(int page, int size) {
+    public static PageRequest of(int page, int size) {
         return PageRequest.of(Math.max(0, page), clamp(size));
     }
 

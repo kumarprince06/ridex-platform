@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.repository;
 
 import java.util.List;
 
@@ -19,6 +19,8 @@ import com.ridex.trip.entity.Trip;
 import com.ridex.trip.entity.TripFareLine;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.AdminPaging;
+import com.ridex.admin.service.AdminRowMapper;
 
 /** Rides, and how each one got to where it ended up. */
 @Service

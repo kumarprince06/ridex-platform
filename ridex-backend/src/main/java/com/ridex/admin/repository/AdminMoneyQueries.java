@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.repository;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -13,6 +13,8 @@ import com.ridex.payment.enums.PaymentStatus;
 import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.AdminPaging;
+import com.ridex.admin.service.AdminRowMapper;
 
 /** What was charged, and what the gateway said about it. */
 @Service

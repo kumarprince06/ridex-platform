@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.service;
 
 import java.lang.reflect.Method;
 
@@ -29,7 +29,7 @@ public class AuditInterceptor {
 
     private final AuditWriter auditWriter;
 
-    @Around("@annotation(com.ridex.admin.Audited)")
+    @Around("@annotation(com.ridex.admin.service.Audited)")
     public Object record(ProceedingJoinPoint joinPoint) throws Throwable {
         Object result = joinPoint.proceed();
 

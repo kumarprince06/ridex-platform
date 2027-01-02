@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -16,6 +16,7 @@ import com.ridex.platform.security.JwtPrincipal;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.Audited;
 
 /** Terms and privacy text. Audited: "what did the terms say when this rider signed up" matters. */
 @Tag(name = "Admin: legal")

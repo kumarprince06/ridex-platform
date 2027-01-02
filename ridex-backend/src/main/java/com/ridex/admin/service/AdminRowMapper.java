@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.service;
 
 import org.springframework.stereotype.Component;
 
@@ -24,12 +24,12 @@ import lombok.RequiredArgsConstructor;
  */
 @Component
 @RequiredArgsConstructor
-class AdminRowMapper {
+public class AdminRowMapper {
 
     private final DriverProfileRepository driverProfileRepository;
     private final TripRepository tripRepository;
 
-    AdminRiderResponse toRider(RiderProfile profile) {
+    public AdminRiderResponse toRider(RiderProfile profile) {
         var user = profile.getUser();
         return new AdminRiderResponse(
                 profile.getId(), user.getId(), user.getEmail(), user.getFirstName(),
@@ -37,7 +37,7 @@ class AdminRowMapper {
                 user.getLastLoginAt(), profile.getCreatedAt());
     }
 
-    AdminDriverResponse toDriver(DriverProfile profile) {
+    public AdminDriverResponse toDriver(DriverProfile profile) {
         var user = profile.getUser();
         return new AdminDriverResponse(
                 profile.getId(), user.getId(), user.getEmail(), user.getFirstName(),
@@ -46,7 +46,7 @@ class AdminRowMapper {
                 profile.getCreatedAt());
     }
 
-    AdminTripResponse toTrip(RideRequest ride) {
+    public AdminTripResponse toTrip(RideRequest ride) {
         // Driver email only once one is assigned; a searching ride has none, and inventing a
         // placeholder would make an unassigned ride look assigned in a list.
         String driverEmail = ride.getAssignedDriverId() == null
@@ -66,7 +66,7 @@ class AdminRowMapper {
                 ride.getCurrency(), ride.getQuotedFareMinor(), finalFare, ride.getRequestedAt());
     }
 
-    AdminPaymentResponse toPayment(Payment payment) {
+    public AdminPaymentResponse toPayment(Payment payment) {
         return new AdminPaymentResponse(
                 payment.getId(),
                 // A shuttle seat has no trip. Reading through it here took the whole payments

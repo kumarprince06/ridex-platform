@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.service;
 
 import java.util.ArrayList;
 import java.util.List;

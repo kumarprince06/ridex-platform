@@ -1,4 +1,4 @@
-package com.ridex.admin.domain;
+package com.ridex.admin.entity;
 
 import java.time.Instant;
 

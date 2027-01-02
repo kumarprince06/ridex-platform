@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,6 +14,7 @@ import com.ridex.pricing.dto.RideTypeFareResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.Audited;
 
 @Tag(name = "Admin: ride fares")
 @RestController

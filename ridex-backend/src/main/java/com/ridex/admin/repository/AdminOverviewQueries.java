@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.repository;
 
 import java.sql.Date;
 import java.time.Duration;
@@ -17,7 +17,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.admin.domain.AuditLog;
+import com.ridex.admin.entity.AuditLog;
 import com.ridex.admin.dto.AnalyticsResponse;
 import com.ridex.admin.dto.AuditLogResponse;
 import com.ridex.admin.dto.DashboardResponse;
@@ -37,6 +37,7 @@ import com.ridex.support.repository.SupportTicketRepository;
 import com.ridex.support.enums.TicketStatus;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.AdminPaging;
 
 /**
  * The numbers the console opens on, and the trail of who changed what.

@@ -11,6 +11,7 @@ import com.ridex.admin.dto.InviteStaffRequest;
 import com.ridex.auth.repository.UserRepository;
 import com.ridex.auth.enums.UserRole;
 import com.ridex.shared.exception.ConflictException;
+import com.ridex.admin.service.StaffService;
 
 @IntegrationTest
 class StaffServiceTest {

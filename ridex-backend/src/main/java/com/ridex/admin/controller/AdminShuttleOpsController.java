@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;

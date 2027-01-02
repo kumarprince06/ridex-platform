@@ -1,15 +1,16 @@
-package com.ridex.admin;
+package com.ridex.admin.service;
 
 import org.springframework.http.HttpHeaders;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.admin.domain.AuditLog;
+import com.ridex.admin.entity.AuditLog;
 import com.ridex.platform.security.JwtPrincipal;
 
 import jakarta.servlet.http.HttpServletRequest;
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.repository.AuditLogRepository;
 
 /**
  * REQUIRES_NEW, like every other record that has to outlive its caller's transaction.

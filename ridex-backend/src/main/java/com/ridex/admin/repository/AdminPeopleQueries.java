@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.repository;
 
 import java.util.List;
 import java.util.stream.Collectors;
@@ -28,6 +28,9 @@ import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.AdminPaging;
+import com.ridex.admin.service.AdminRowMapper;
+import com.ridex.admin.service.StaffService;
 
 /** The people on the platform: riders, drivers, and where the on-duty ones are right now. */
 @Service

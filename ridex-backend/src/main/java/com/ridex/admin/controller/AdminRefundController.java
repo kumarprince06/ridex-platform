@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -17,6 +17,7 @@ import com.ridex.shuttle.ShuttleService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.admin.service.Audited;
 
 /** The two ways operations gives money back: one payment at a time, or a whole departure called off. */
 @Tag(name = "Admin: refunds")

@@ -1,4 +1,4 @@
-package com.ridex.admin;
+package com.ridex.admin.service;
 
 import java.security.SecureRandom;
 import java.time.Instant;
@@ -124,7 +124,7 @@ public class StaffService {
         return password.toString();
     }
 
-    static StaffResponse toResponse(User user) {
+    public static StaffResponse toResponse(User user) {
         String name = Stream.of(user.getFirstName(), user.getLastName())
                 .filter(part -> part != null && !part.isBlank())
                 .collect(Collectors.joining(" "));

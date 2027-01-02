@@ -1,4 +1,4 @@
-package com.ridex.admin.repository;
+package com.ridex.admin.service;
 
 import java.sql.Date;
 import java.time.Duration;
@@ -38,6 +38,7 @@ import com.ridex.support.enums.TicketStatus;
 
 import lombok.RequiredArgsConstructor;
 import com.ridex.admin.service.AdminPaging;
+import com.ridex.admin.repository.AuditLogRepository;
 
 /**
  * The numbers the console opens on, and the trail of who changed what.

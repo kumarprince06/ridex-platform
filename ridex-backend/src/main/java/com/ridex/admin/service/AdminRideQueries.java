@@ -1,4 +1,4 @@
-package com.ridex.admin.repository;
+package com.ridex.admin.service;
 
 import java.util.List;
 

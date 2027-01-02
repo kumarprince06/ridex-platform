@@ -80,6 +80,11 @@ public class DriverProfileService {
                 profile.getPayoutUpdatedAt());
     }
 
+    /** The driver profile id behind a login, for features that store money against the profile. */
+    public String profileIdFor(String userId) {
+        return require(userId).getId();
+    }
+
     private DriverProfile require(String userId) {
         return driverProfileRepository.findByUserId(userId)
                 .orElseThrow(() -> new NotFoundException("No driver profile for this account."));

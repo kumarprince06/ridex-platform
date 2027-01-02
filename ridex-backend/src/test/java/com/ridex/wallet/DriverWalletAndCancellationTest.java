@@ -52,7 +52,7 @@ import com.ridex.shared.money.Money;
 import com.ridex.trip.repository.TripRepository;
 import com.ridex.trip.service.TripService;
 import com.ridex.payment.service.PaymentWebhookService;
-import com.ridex.wallet.repository.AdminWalletQueries;
+import com.ridex.wallet.service.AdminWalletQueries;
 import com.ridex.wallet.service.DriverWalletService;
 
 // Not @Transactional: dispatch runs in REQUIRES_NEW and cannot see a ride the test never committed.

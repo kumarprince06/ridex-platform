@@ -191,6 +191,7 @@ def main():
 
         # 4. imports that same-package access used to cover
         body = re.sub(r"^(package|import)\s[^;]+;", "", text, flags=re.M)
+        body = re.sub(r"//.*|/\*.*?\*/", "", body, flags=re.S)
         imported_simple = {m.group(2).rsplit(".", 1)[-1] for m in IMPORT_RE.finditer(text) if not m.group(3)}
         wildcard_pkgs = {m.group(2) for m in IMPORT_RE.finditer(text) if m.group(3)}
         for name, (_, nfqn, old, new) in moved.items():
@@ -207,6 +208,25 @@ def main():
         if text != orig:
             f.write_text(text)
             changed += 1
+
+    # A moved class may still use classes that stayed behind in its old package.
+    for dest in new_paths:
+        dest = Path(dest)
+        text = dest.read_text()
+        was = old_pkg_of_file.get(dest.resolve())
+        old_dir = MAIN / was.replace(".", "/")
+        if not old_dir.is_dir():
+            continue
+        body = re.sub(r"^(package|import)\s[^;]+;", "", text, flags=re.M)
+        body = re.sub(r"//.*|/\*.*?\*/", "", body, flags=re.S)
+        have = {m.group(2).rsplit(".", 1)[-1] for m in IMPORT_RE.finditer(text) if not m.group(3)}
+        for sib in old_dir.glob("*.java"):
+            if pkg_of(sib.read_text()) != was or sib.stem in have or sib.stem == dest.stem:
+                continue
+            if re.search(r"(?<![\w.])" + sib.stem + r"\b", body):
+                text = add_import(text, f"{was}.{sib.stem}")
+                have.add(sib.stem)
+        dest.write_text(text)
 
     # Tidy empty folders (domain/ after it is split).
     for d in sorted(froot.rglob("*"), reverse=True):

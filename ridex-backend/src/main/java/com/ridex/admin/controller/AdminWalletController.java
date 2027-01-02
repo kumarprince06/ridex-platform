@@ -9,7 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import com.ridex.admin.dto.PageResponse;
-import com.ridex.wallet.repository.AdminWalletQueries;
+import com.ridex.wallet.service.AdminWalletQueries;
 import com.ridex.wallet.dto.AdminWalletResponse;
 import com.ridex.wallet.dto.WalletEntryResponse;
 

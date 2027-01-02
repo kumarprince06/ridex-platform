@@ -9,7 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.service.DriverProfileService;
 import java.util.List;
 
 import com.ridex.payment.dto.EarningsResponse;
@@ -37,15 +37,13 @@ public class DriverEarningsController {
 
     private final PaymentService paymentService;
     private final PayoutService payoutService;
-    private final DriverProfileRepository driverProfileRepository;
+    private final DriverProfileService driverProfileService;
 
     @Operation(summary = "Get the driver's earnings")
     @GetMapping
     @ResponseStatus(HttpStatus.OK)
     public EarningsResponse earnings(@AuthenticationPrincipal JwtPrincipal principal) {
-        String driverProfileId = driverProfileRepository.findByUserId(principal.userId())
-                .orElseThrow(() -> new NotFoundException("No driver profile for this account."))
-                .getId();
+        String driverProfileId = driverProfileService.profileIdFor(principal.userId());
 
         return paymentService.earningsFor(driverProfileId, Currency.getInstance("INR"));
     }

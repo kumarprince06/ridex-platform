@@ -66,7 +66,7 @@ class TripLifecycleTest {
     @Autowired private RiderProfileService riderProfileService;
     @Autowired private UserRepository userRepository;
     @Autowired private com.ridex.vehicle.service.VehicleService vehicleService;
-    @Autowired private com.ridex.admin.repository.AdminRideQueries adminRides;
+    @Autowired private com.ridex.admin.service.AdminRideQueries adminRides;
 
     private String riderUserId;
     private String driverUserId;

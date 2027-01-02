@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.repository;
 
 import java.util.Optional;
 
@@ -7,8 +7,8 @@ import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
 import java.util.Collection;
 import java.util.List;
 

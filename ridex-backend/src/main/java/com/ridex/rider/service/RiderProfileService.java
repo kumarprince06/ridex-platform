@@ -3,8 +3,8 @@ package com.ridex.rider.service;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserIdentityService;
-import com.ridex.auth.domain.User;
+import com.ridex.auth.service.UserIdentityService;
+import com.ridex.auth.entity.User;
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.rider.dto.RiderProfileResponse;
 import com.ridex.rider.dto.UpdateRiderProfileRequest;

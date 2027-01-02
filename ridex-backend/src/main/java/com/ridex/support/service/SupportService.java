@@ -9,8 +9,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.ride.repository.RideRequestRepository;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;

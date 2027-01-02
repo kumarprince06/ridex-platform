@@ -10,9 +10,9 @@ import java.util.Optional;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
-import com.ridex.auth.UserIdentityService;
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
+import com.ridex.auth.service.UserIdentityService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.rider.dto.UpdateRiderProfileRequest;
 

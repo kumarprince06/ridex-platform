@@ -2,8 +2,8 @@ package com.ridex.auth.dto;
 
 import java.util.Set;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 
 public record LoginResponse(
         String accessToken,

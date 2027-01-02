@@ -1,4 +1,4 @@
-package com.ridex.auth.domain;
+package com.ridex.auth.enums;
 
 import java.util.EnumSet;
 import java.util.Set;

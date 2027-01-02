@@ -1,11 +1,11 @@
-package com.ridex.auth;
+package com.ridex.auth.repository;
 
 import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.ridex.auth.domain.TokenPurpose;
-import com.ridex.auth.domain.UserToken;
+import com.ridex.auth.enums.TokenPurpose;
+import com.ridex.auth.entity.UserToken;
 
 public interface UserTokenRepository extends JpaRepository<UserToken, String> {
 

@@ -9,9 +9,9 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.points.entity.PointEntry;
 import com.ridex.points.enums.PointReason;
 import com.ridex.points.entity.Referral;

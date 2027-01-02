@@ -1,4 +1,4 @@
-package com.ridex.auth.domain;
+package com.ridex.auth.entity;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -21,6 +21,7 @@ import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.auth.enums.AppContext;
 
 @Getter
 @Setter

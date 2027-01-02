@@ -13,10 +13,10 @@ import org.springframework.mock.web.MockMultipartFile;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 import com.ridex.driver.enums.DriverDocumentType;
 import com.ridex.driver.enums.DriverOnboardingStatus;
 import com.ridex.driver.entity.DriverProfile;

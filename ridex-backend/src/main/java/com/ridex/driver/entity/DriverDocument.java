@@ -2,7 +2,7 @@ package com.ridex.driver.entity;
 
 import java.time.Instant;
 
-import com.ridex.auth.domain.User;
+import com.ridex.auth.entity.User;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.Column;

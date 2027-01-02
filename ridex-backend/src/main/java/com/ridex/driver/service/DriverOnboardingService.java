@@ -6,8 +6,8 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
 import com.ridex.driver.enums.DriverOnboardingStatus;
 import com.ridex.driver.entity.DriverProfile;
 import com.ridex.driver.dto.OnboardingResponse;

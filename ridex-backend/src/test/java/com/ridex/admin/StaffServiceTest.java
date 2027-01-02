@@ -8,8 +8,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 
 import com.ridex.admin.dto.InviteStaffRequest;
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.shared.exception.ConflictException;
 
 @IntegrationTest

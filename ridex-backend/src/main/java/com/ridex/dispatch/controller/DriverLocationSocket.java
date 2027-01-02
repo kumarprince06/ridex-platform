@@ -11,7 +11,7 @@ import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.Authentication;
 import org.springframework.stereotype.Controller;
 
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.dispatch.dto.LocationRequest;
 import com.ridex.platform.security.JwtPrincipal;
 import com.ridex.shared.exception.DomainException;

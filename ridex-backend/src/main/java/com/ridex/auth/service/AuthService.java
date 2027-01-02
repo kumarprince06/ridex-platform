@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.service;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -29,14 +29,14 @@ import com.ridex.auth.dto.RegisterRequest;
 import com.ridex.auth.dto.SessionResponse;
 import com.ridex.auth.dto.ResetPasswordRequest;
 import com.ridex.auth.dto.VerifyEmailRequest;
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.AuthEventType;
-import com.ridex.auth.domain.RefreshToken;
-import com.ridex.auth.domain.TokenPurpose;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.auth.domain.UserToken;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.AuthEventType;
+import com.ridex.auth.entity.RefreshToken;
+import com.ridex.auth.enums.TokenPurpose;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.auth.entity.UserToken;
 import com.ridex.driver.service.DriverProfileService;
 import com.ridex.notification.enums.DeliveryChannel;
 import com.ridex.notification.service.Notifier;
@@ -50,6 +50,10 @@ import com.ridex.shared.util.OtpGenerator;
 import com.ridex.shared.util.VerificationTokenGenerator;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.auth.repository.AuthEventRepository;
+import com.ridex.auth.repository.RefreshTokenRepository;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.repository.UserTokenRepository;
 
 @Service
 @RequiredArgsConstructor

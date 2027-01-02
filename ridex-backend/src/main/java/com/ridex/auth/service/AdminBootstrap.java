@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.service;
 
 import java.util.EnumSet;
 import java.time.Instant;
@@ -10,12 +10,13 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.auth.repository.UserRepository;
 
 /**
  * Creates the first super admin, because staff roles are rejected at public signup and there is

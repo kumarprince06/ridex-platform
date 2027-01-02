@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.service;
 
 import java.time.Instant;
 
@@ -6,10 +6,12 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.domain.AuthEvent;
-import com.ridex.auth.domain.AuthEventType;
+import com.ridex.auth.entity.AuthEvent;
+import com.ridex.auth.enums.AuthEventType;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.auth.repository.AuthEventRepository;
+import com.ridex.auth.repository.RefreshTokenRepository;
 
 // Every event worth recording is on a path that then throws, so these must commit on their own
 // transaction or the rollback erases them. A separate bean because self-invocation skips the proxy.

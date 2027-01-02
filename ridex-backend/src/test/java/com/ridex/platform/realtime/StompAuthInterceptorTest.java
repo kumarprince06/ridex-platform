@@ -17,8 +17,8 @@ import org.springframework.messaging.simp.stomp.StompHeaderAccessor;
 import org.springframework.messaging.support.MessageBuilder;
 import org.springframework.security.access.AccessDeniedException;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.platform.security.JwtPrincipal;
 import com.ridex.platform.security.JwtService;
 

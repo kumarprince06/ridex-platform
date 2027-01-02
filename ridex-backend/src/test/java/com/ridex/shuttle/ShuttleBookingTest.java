@@ -24,10 +24,10 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 import com.ridex.payment.PaymentProviders;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;

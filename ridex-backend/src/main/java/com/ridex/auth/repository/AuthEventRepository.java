@@ -1,8 +1,8 @@
-package com.ridex.auth;
+package com.ridex.auth.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
-import com.ridex.auth.domain.AuthEvent;
+import com.ridex.auth.entity.AuthEvent;
 
 public interface AuthEventRepository extends JpaRepository<AuthEvent, String> {
 

@@ -13,14 +13,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.security.authentication.BadCredentialsException;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 import com.ridex.auth.dto.LoginRequest;
 import com.ridex.auth.dto.RefreshTokenRequest;
 import com.ridex.auth.dto.RefreshTokenResponse;
 import com.ridex.auth.dto.RegisterRequest;
 import com.ridex.shared.util.VerificationTokenGenerator;
+import com.ridex.auth.service.AuthService;
+import com.ridex.auth.repository.RefreshTokenRepository;
+import com.ridex.auth.repository.UserRepository;
 
 // Real Postgres, not mocks: the race lives in row locking and commit order, which a mock cannot have.
 @IntegrationTest

@@ -1,4 +1,4 @@
-package com.ridex.auth.domain;
+package com.ridex.auth.entity;
 
 import java.time.Instant;
 import java.util.EnumSet;
@@ -25,6 +25,8 @@ import jakarta.persistence.Table;
 import jakarta.persistence.UniqueConstraint;
 import lombok.Getter;
 import lombok.Setter;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 
 /**
  * Identity and the facts that hold regardless of role: credentials, contact details, name.

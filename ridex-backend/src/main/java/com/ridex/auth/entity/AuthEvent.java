@@ -1,4 +1,4 @@
-package com.ridex.auth.domain;
+package com.ridex.auth.entity;
 
 import java.time.Instant;
 
@@ -14,6 +14,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.auth.enums.AuthEventType;
 
 // Append-only security history. The user is a plain id, not a relation: a failed login against an
 // address with no account still has to be recorded.

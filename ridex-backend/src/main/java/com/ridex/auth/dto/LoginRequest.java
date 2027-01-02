@@ -1,6 +1,6 @@
 package com.ridex.auth.dto;
 
-import com.ridex.auth.domain.AppContext;
+import com.ridex.auth.enums.AppContext;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

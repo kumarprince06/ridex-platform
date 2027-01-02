@@ -12,8 +12,8 @@ import javax.crypto.SecretKey;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;

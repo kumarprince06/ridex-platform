@@ -1,11 +1,12 @@
-package com.ridex.auth;
+package com.ridex.auth.service;
 
 import org.springframework.stereotype.Service;
 
-import com.ridex.auth.domain.User;
+import com.ridex.auth.entity.User;
 import com.ridex.shared.exception.ConflictException;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.auth.repository.UserRepository;
 
 /** Rider and driver profile edits both land here, so a taken phone number reads the same in both apps. */
 @Service

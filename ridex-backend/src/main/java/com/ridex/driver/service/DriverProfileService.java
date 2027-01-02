@@ -6,8 +6,8 @@ import java.util.Locale;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserIdentityService;
-import com.ridex.auth.domain.User;
+import com.ridex.auth.service.UserIdentityService;
+import com.ridex.auth.entity.User;
 import com.ridex.driver.entity.DriverProfile;
 import com.ridex.driver.dto.DriverProfileResponse;
 import com.ridex.driver.dto.PayoutAccountRequest;

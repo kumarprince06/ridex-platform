@@ -9,7 +9,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
-import com.ridex.auth.UserRepository;
+import com.ridex.auth.repository.UserRepository;
 import com.ridex.driver.entity.DriverDocument;
 import com.ridex.driver.enums.DriverDocumentStatus;
 import com.ridex.driver.enums.DriverDocumentType;

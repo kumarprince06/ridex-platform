@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.scheduler;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -9,6 +9,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.auth.repository.RefreshTokenRepository;
 
 // refresh_tokens gains a row per device login and nothing else removes them.
 @Slf4j

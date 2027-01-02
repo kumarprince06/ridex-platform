@@ -1,4 +1,4 @@
-package com.ridex.auth.domain;
+package com.ridex.auth.entity;
 
 import java.time.Instant;
 
@@ -19,6 +19,7 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.auth.enums.TokenPurpose;
 
 /**
  * Single-use, expiring, user-scoped token. Covers email verification and password reset, which

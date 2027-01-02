@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -35,6 +35,7 @@ import com.ridex.shared.util.VerificationTokenGenerator;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.auth.service.AuthService;
 
 @Tag(name = "Auth")
 @RestController

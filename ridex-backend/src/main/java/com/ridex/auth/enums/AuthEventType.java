@@ -1,4 +1,4 @@
-package com.ridex.auth.domain;
+package com.ridex.auth.enums;
 
 // Stored as the enum name, so entries are never renumbered.
 public enum AuthEventType {

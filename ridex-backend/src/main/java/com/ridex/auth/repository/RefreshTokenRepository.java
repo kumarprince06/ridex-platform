@@ -1,4 +1,4 @@
-package com.ridex.auth;
+package com.ridex.auth.repository;
 
 import java.time.Instant;
 import java.util.List;
@@ -10,7 +10,7 @@ import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
-import com.ridex.auth.domain.RefreshToken;
+import com.ridex.auth.entity.RefreshToken;
 
 import jakarta.persistence.LockModeType;
 

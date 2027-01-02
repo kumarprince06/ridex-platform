@@ -3,7 +3,7 @@ package com.ridex.driver.entity;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import com.ridex.auth.domain.User;
+import com.ridex.auth.entity.User;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.util.UlidGenerator;
 

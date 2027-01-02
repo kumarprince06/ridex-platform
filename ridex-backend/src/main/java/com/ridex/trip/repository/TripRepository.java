@@ -1,4 +1,4 @@
-package com.ridex.trip;
+package com.ridex.trip.repository;
 
 import java.util.Collection;
 import java.util.Optional;
@@ -6,7 +6,7 @@ import java.util.Optional;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import com.ridex.ride.domain.RideStatus;
-import com.ridex.trip.domain.Trip;
+import com.ridex.trip.entity.Trip;
 
 public interface TripRepository extends JpaRepository<Trip, String> {
 

@@ -41,8 +41,8 @@ import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shared.money.Money;
-import com.ridex.trip.TripRepository;
-import com.ridex.trip.domain.Trip;
+import com.ridex.trip.repository.TripRepository;
+import com.ridex.trip.entity.Trip;
 
 import lombok.RequiredArgsConstructor;
 import java.time.format.DateTimeFormatter;

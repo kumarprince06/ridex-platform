@@ -4,7 +4,7 @@ import java.time.Instant;
 
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.shared.util.UlidGenerator;
-import com.ridex.trip.domain.Trip;
+import com.ridex.trip.entity.Trip;
 
 import jakarta.persistence.*;
 import lombok.Getter;

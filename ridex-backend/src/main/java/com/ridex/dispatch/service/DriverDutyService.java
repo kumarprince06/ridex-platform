@@ -14,7 +14,7 @@ import com.ridex.location.service.DriverPresence;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.trip.TripLocationBroadcaster;
+import com.ridex.trip.service.TripLocationBroadcaster;
 
 import lombok.RequiredArgsConstructor;
 

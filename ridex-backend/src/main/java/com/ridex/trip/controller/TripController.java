@@ -1,4 +1,4 @@
-package com.ridex.trip;
+package com.ridex.trip.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -18,6 +18,7 @@ import com.ridex.trip.dto.TripResponse;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import com.ridex.trip.service.TripService;
 
 @Tag(name = "Trips (driver)")
 @RestController

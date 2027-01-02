@@ -73,7 +73,7 @@ public interface RideRequestRepository extends JpaRepository<RideRequest, String
 
     long countByStatusInAndRequestedAtAfter(java.util.Collection<RideStatus> statuses, Instant since);
 
-    @Query("SELECT COALESCE(SUM(t.finalFareMinor), 0) FROM com.ridex.trip.domain.Trip t "
+    @Query("SELECT COALESCE(SUM(t.finalFareMinor), 0) FROM com.ridex.trip.entity.Trip t "
             + "WHERE t.completedAt >= :since")
     long grossFaresSince(@Param("since") Instant since);
 

@@ -1,4 +1,4 @@
-package com.ridex.trip.domain;
+package com.ridex.trip.enums;
 
 public enum ActorType {
     RIDER,

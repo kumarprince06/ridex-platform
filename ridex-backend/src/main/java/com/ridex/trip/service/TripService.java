@@ -1,4 +1,4 @@
-package com.ridex.trip;
+package com.ridex.trip.service;
 
 import java.time.Instant;
 import java.util.Currency;
@@ -29,10 +29,10 @@ import com.ridex.ride.domain.RideStatus;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.util.OtpGenerator;
-import com.ridex.trip.domain.ActorType;
-import com.ridex.trip.domain.Trip;
-import com.ridex.trip.domain.TripFareLine;
-import com.ridex.trip.domain.TripStatusHistory;
+import com.ridex.trip.enums.ActorType;
+import com.ridex.trip.entity.Trip;
+import com.ridex.trip.entity.TripFareLine;
+import com.ridex.trip.entity.TripStatusHistory;
 import com.ridex.trip.dto.CompleteTripRequest;
 import com.ridex.trip.dto.DriverTripSummary;
 import com.ridex.trip.dto.FareComparisonResponse;
@@ -41,6 +41,8 @@ import com.ridex.trip.dto.TripResponse;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.trip.repository.TripRepository;
+import com.ridex.trip.repository.TripStatusHistoryRepository;
 
 @Slf4j
 @Service

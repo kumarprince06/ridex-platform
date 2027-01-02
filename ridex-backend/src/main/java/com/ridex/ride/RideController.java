@@ -21,7 +21,7 @@ import com.ridex.ride.dto.CancellationQuote;
 import com.ridex.ride.dto.CancellationReasonResponse;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.ride.dto.RideResponse;
-import com.ridex.trip.TripService;
+import com.ridex.trip.service.TripService;
 import com.ridex.trip.dto.FareComparisonResponse;
 
 import jakarta.validation.Valid;

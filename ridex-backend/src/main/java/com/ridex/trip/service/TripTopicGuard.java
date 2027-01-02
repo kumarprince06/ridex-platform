@@ -1,4 +1,4 @@
-package com.ridex.trip;
+package com.ridex.trip.service;
 
 import org.springframework.stereotype.Component;
 

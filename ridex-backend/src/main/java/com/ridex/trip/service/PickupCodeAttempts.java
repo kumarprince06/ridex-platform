@@ -1,10 +1,11 @@
-package com.ridex.trip;
+package com.ridex.trip.service;
 
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.trip.repository.TripRepository;
 
 /**
  * Counts a failed pickup code on its own transaction.

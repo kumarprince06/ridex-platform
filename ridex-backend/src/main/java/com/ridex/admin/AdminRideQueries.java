@@ -13,10 +13,10 @@ import com.ridex.pricing.dto.FareLineResponse;
 import com.ridex.ride.RideRequestRepository;
 import com.ridex.ride.domain.RideStatus;
 import com.ridex.shared.exception.NotFoundException;
-import com.ridex.trip.TripRepository;
-import com.ridex.trip.TripStatusHistoryRepository;
-import com.ridex.trip.domain.Trip;
-import com.ridex.trip.domain.TripFareLine;
+import com.ridex.trip.repository.TripRepository;
+import com.ridex.trip.repository.TripStatusHistoryRepository;
+import com.ridex.trip.entity.Trip;
+import com.ridex.trip.entity.TripFareLine;
 
 import lombok.RequiredArgsConstructor;
 

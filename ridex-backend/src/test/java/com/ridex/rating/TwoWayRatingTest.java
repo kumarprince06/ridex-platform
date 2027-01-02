@@ -42,8 +42,8 @@ import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.trip.TripRepository;
-import com.ridex.trip.TripService;
+import com.ridex.trip.repository.TripRepository;
+import com.ridex.trip.service.TripService;
 import com.ridex.trip.dto.CompleteTripRequest;
 import com.ridex.trip.dto.StartTripRequest;
 

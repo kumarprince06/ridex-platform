@@ -37,9 +37,12 @@ import com.ridex.ride.domain.RideStatus;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
-import com.ridex.trip.domain.Trip;
+import com.ridex.trip.entity.Trip;
 import com.ridex.trip.dto.CompleteTripRequest;
 import com.ridex.trip.dto.StartTripRequest;
+import com.ridex.trip.repository.TripRepository;
+import com.ridex.trip.service.TripService;
+import com.ridex.trip.repository.TripStatusHistoryRepository;
 
 // Not @Transactional: dispatch runs in REQUIRES_NEW and cannot see a ride the test transaction
 // never committed. The same reason DispatchConcurrencyTest commits its data.

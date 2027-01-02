@@ -1,4 +1,4 @@
-package com.ridex.trip.domain;
+package com.ridex.trip.entity;
 
 import java.time.Instant;
 
@@ -9,6 +9,7 @@ import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.trip.enums.ActorType;
 
 /** Append-only. What a status column cannot say: when it changed, and who changed it. */
 @Getter

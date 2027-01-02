@@ -15,8 +15,8 @@ import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.context.SecurityContextHolder;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 
 class JwtAuthenticationFilterTest {
 

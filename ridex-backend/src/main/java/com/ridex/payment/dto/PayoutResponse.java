@@ -3,8 +3,8 @@ package com.ridex.payment.dto;
 import java.time.Instant;
 
 import com.ridex.driver.dto.PayoutAccountResponse;
-import com.ridex.payment.domain.DriverPayout;
-import com.ridex.payment.domain.PayoutStatus;
+import com.ridex.payment.entity.DriverPayout;
+import com.ridex.payment.enums.PayoutStatus;
 
 public record PayoutResponse(
         String id,

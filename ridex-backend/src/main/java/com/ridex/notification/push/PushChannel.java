@@ -10,9 +10,9 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-import com.ridex.notification.DeliveryChannel;
-import com.ridex.notification.NotificationChannel;
-import com.ridex.notification.NotificationTemplates;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.NotificationChannel;
+import com.ridex.notification.service.NotificationTemplates;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

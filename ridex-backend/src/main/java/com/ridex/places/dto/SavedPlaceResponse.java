@@ -1,6 +1,6 @@
 package com.ridex.places.dto;
 
-import com.ridex.places.SavedPlace;
+import com.ridex.places.entity.SavedPlace;
 
 public record SavedPlaceResponse(
         String id,

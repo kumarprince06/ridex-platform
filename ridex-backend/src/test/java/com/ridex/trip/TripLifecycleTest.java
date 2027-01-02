@@ -16,30 +16,33 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.dispatch.DispatchService;
-import com.ridex.dispatch.OfferNotifier;
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.DriverProfileService;
-import com.ridex.driver.domain.DriverOnboardingStatus;
-import com.ridex.driver.domain.DriverProfile;
-import com.ridex.location.DriverPresence;
-import com.ridex.maps.MapsService;
-import com.ridex.maps.domain.RouteEstimate;
-import com.ridex.pricing.FareEstimateService;
-import com.ridex.pricing.domain.FareLineType;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.dispatch.service.DispatchService;
+import com.ridex.dispatch.service.OfferNotifier;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.service.DriverProfileService;
+import com.ridex.driver.enums.DriverOnboardingStatus;
+import com.ridex.driver.entity.DriverProfile;
+import com.ridex.location.service.DriverPresence;
+import com.ridex.maps.service.MapsService;
+import com.ridex.maps.model.RouteEstimate;
+import com.ridex.pricing.service.FareEstimateService;
+import com.ridex.pricing.enums.FareLineType;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.ride.RideRequestService;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.service.RideRequestService;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.ride.dto.CreateRideRequest;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
-import com.ridex.trip.domain.Trip;
+import com.ridex.trip.entity.Trip;
 import com.ridex.trip.dto.CompleteTripRequest;
 import com.ridex.trip.dto.StartTripRequest;
+import com.ridex.trip.repository.TripRepository;
+import com.ridex.trip.service.TripService;
+import com.ridex.trip.repository.TripStatusHistoryRepository;
 
 // Not @Transactional: dispatch runs in REQUIRES_NEW and cannot see a ride the test transaction
 // never committed. The same reason DispatchConcurrencyTest commits its data.
@@ -62,8 +65,8 @@ class TripLifecycleTest {
     @Autowired private DriverProfileService driverProfileService;
     @Autowired private RiderProfileService riderProfileService;
     @Autowired private UserRepository userRepository;
-    @Autowired private com.ridex.vehicle.VehicleService vehicleService;
-    @Autowired private com.ridex.admin.AdminRideQueries adminRides;
+    @Autowired private com.ridex.vehicle.service.VehicleService vehicleService;
+    @Autowired private com.ridex.admin.service.AdminRideQueries adminRides;
 
     private String riderUserId;
     private String driverUserId;
@@ -108,7 +111,7 @@ class TripLifecycleTest {
     @Test
     void bothSidesSeeTheSamePersonAndTheSameAddresses() {
         var vehicle = vehicleService.add(driverUserId, new com.ridex.vehicle.dto.AddVehicleRequest(
-                com.ridex.vehicle.domain.VehicleType.SEDAN, "Toyota", "Camry", 2022, "White", 4,
+                com.ridex.vehicle.enums.VehicleType.SEDAN, "Toyota", "Camry", 2022, "White", 4,
                 "KA-01-TL-" + (System.nanoTime() % 10000)));
         vehicleService.review(vehicle.id(), true);
 

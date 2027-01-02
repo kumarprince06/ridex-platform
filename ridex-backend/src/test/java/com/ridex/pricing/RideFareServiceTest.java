@@ -9,6 +9,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 
 import com.ridex.pricing.dto.RideTypeFareRequest;
+import com.ridex.pricing.repository.PricingRuleRepository;
+import com.ridex.pricing.service.RideFareService;
 
 @IntegrationTest
 class RideFareServiceTest {

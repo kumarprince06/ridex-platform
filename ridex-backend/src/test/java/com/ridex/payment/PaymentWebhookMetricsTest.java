@@ -11,6 +11,8 @@ import com.ridex.IntegrationTest;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
+import com.ridex.payment.controller.PaymentWebhookController;
+import com.ridex.payment.service.PaymentWebhookService;
 
 /** Webhooks that fail are counted by why, so an alert fires before payments quietly stop settling. */
 @IntegrationTest

@@ -26,30 +26,36 @@ import com.ridex.auth.dto.LoginRequest;
 import com.ridex.auth.dto.LoginResponse;
 import com.ridex.auth.dto.LogoutRequest;
 import com.ridex.auth.dto.RegisterRequest;
-import com.ridex.driver.DriverProfileService;
-import com.ridex.notification.DeliveryChannel;
-import com.ridex.notification.Notifier;
+import com.ridex.driver.service.DriverProfileService;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.Notifier;
 import com.ridex.platform.ratelimit.RateLimiter;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.platform.ratelimit.TooManyRequestsException;
 
-import com.ridex.auth.domain.AppContext;
+import com.ridex.auth.enums.AppContext;
 import com.ridex.auth.dto.VerifyEmailRequest;
 import com.ridex.auth.dto.ResetPasswordRequest;
 import com.ridex.auth.dto.ForgotPasswordRequest;
-import com.ridex.auth.domain.UserToken;
-import com.ridex.auth.domain.TokenPurpose;
+import com.ridex.auth.entity.UserToken;
+import com.ridex.auth.enums.TokenPurpose;
 import com.ridex.auth.dto.RefreshTokenRequest;
-import com.ridex.auth.domain.AuthEventType;
-import com.ridex.auth.domain.RefreshToken;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
+import com.ridex.auth.enums.AuthEventType;
+import com.ridex.auth.entity.RefreshToken;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 import com.ridex.platform.security.JwtService;
 import com.ridex.shared.util.VerificationTokenGenerator;
 
 import io.jsonwebtoken.Claims;
+import com.ridex.auth.repository.AuthEventRepository;
+import com.ridex.auth.service.AuthSecurityService;
+import com.ridex.auth.service.AuthService;
+import com.ridex.auth.repository.RefreshTokenRepository;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.repository.UserTokenRepository;
 
 /**
  * Covers what the B2C pivot changed: registration no longer creates a tenant, and a login is

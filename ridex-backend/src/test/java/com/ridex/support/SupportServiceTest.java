@@ -10,17 +10,18 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
 import com.ridex.shared.exception.NotFoundException;
-import com.ridex.support.domain.TicketCategory;
-import com.ridex.support.domain.TicketPriority;
-import com.ridex.support.domain.TicketStatus;
+import com.ridex.support.enums.TicketCategory;
+import com.ridex.support.enums.TicketPriority;
+import com.ridex.support.enums.TicketStatus;
 import com.ridex.support.dto.CreateTicketRequest;
 import com.ridex.support.dto.PostMessageRequest;
 import com.ridex.support.dto.ResolveTicketRequest;
+import com.ridex.support.service.SupportService;
 
 @IntegrationTest
 @Transactional

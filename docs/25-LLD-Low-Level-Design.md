@@ -14,20 +14,26 @@ Package by feature. One folder per module, layers inside it.
 
 | Package | Holds | Never holds |
 |---|---|---|
-| `<feature>/` | Controller, service, repository for that feature | Another feature's internals |
+| `<feature>/controller/` | REST and STOMP endpoints | Repositories, business rules |
+| `<feature>/service/` | Business logic, helpers | HTTP types |
+| `<feature>/repository/` | Spring Data repositories, SQL queries | Business decisions |
+| `<feature>/entity/`, `enums/`, `model/` | Entities, statuses, plain records, state machines | Spring, HTTP types, provider SDKs |
+| `<feature>/scheduler/` | `@Scheduled` jobs | Endpoints |
 | `<feature>/dto/` | Request and response records (immutable, validated) | Entities |
-| `<feature>/domain/` | Entities, enums, state machines, invariants | Spring, HTTP types, provider SDKs |
 | `platform/` | Security, JWT, error handling, correlation IDs | Business decisions |
 | `shared/` | Primitives used by more than one feature | Anything with a single caller |
 
 Three rules, all enforced by `PackageStructureTest` (ArchUnit) so a violation fails the build:
 
-1. **Nothing in `**/domain/**` imports Spring.** JPA annotations are the accepted exception — the
-   entities *are* the domain model, and a second set of mapping classes would be two models to
-   keep in step. Everything else stays out, so fare maths and state machines test in milliseconds.
-2. **`domain/` never imports `dto/` or `platform/`.** Dependencies point inward.
-3. **A feature never reaches another feature's `domain/`.** Cross-feature access goes through that
-   feature's service, which is what keeps the modules separable later.
+1. **Layers only call downwards.** Controllers are used by no layer; services by controllers,
+   services and scheduled jobs; repositories only by services and scheduled jobs.
+2. **Nothing in `entity/`, `enums/` or `model/` imports Spring.** JPA annotations are the accepted
+   exception — the entities *are* the domain model, and a second set of mapping classes would be
+   two models to keep in step. Fare maths and state machines test in milliseconds.
+3. **A controller never uses a repository.** It goes through the feature's service.
+
+Cross-feature access should go through that feature's service. This is not enforced yet; a few
+services still read another feature's repository.
 
 **Entities never cross into a DTO's place in a response.** A controller returns a record. An
 entity returned directly leaks column names into a public contract and turns a rename into a
@@ -36,12 +42,13 @@ client release.
 ### Naming
 
 ```
-<feature>/XController.java        auth/AuthController.java
-<feature>/XService.java           dispatch/DispatchService.java
-<feature>/XRepository.java        auth/UserRepository.java
-<feature>/dto/XRequest.java       auth/dto/LoginRequest.java      (record)
-<feature>/dto/XResponse.java      trip/dto/TripResponse.java      (record)
-<feature>/domain/X.java           trip/domain/Trip.java, TripStatus.java
+<feature>/controller/XController.java   auth/controller/AuthController.java
+<feature>/service/XService.java         dispatch/service/DispatchService.java
+<feature>/repository/XRepository.java   auth/repository/UserRepository.java
+<feature>/dto/XRequest.java             auth/dto/LoginRequest.java      (record)
+<feature>/dto/XResponse.java            trip/dto/TripResponse.java      (record)
+<feature>/entity/X.java                 trip/entity/Trip.java
+<feature>/enums/XStatus.java            ride/enums/RideStatus.java
 ```
 
 DTOs are records: immutable, no Lombok needed, validation annotations on the components.
@@ -61,12 +68,12 @@ looks wrong until you know the reason. If it restates the line below it, delete 
 ## 2. Auth module — **built**
 
 ```
-auth/AuthController
-auth/AuthService
-auth/{User,RefreshToken,UserToken}Repository
+auth/controller/AuthController
+auth/service/AuthService
+auth/repository/{User,RefreshToken,UserToken,AuthEvent}Repository
 auth/dto/{Register,Login,Logout,RefreshToken}{Request,Response}
-auth/domain/{User,UserRole,UserStatus,AppContext,RefreshToken,UserToken,TokenPurpose}
-auth/domain/EmailAlreadyExistsException
+auth/entity/{User,RefreshToken,UserToken,AuthEvent}
+auth/enums/{UserRole,UserStatus,AppContext,TokenPurpose,AuthEventType}
 platform/security/{JwtService,JwtAuthenticationFilter,JwtPrincipal,SecurityConfig,PasswordConfig}
 platform/error/GlobalExceptionHandler
 ```
@@ -273,7 +280,7 @@ refunds         payment_id, amount_minor, reason, status, provider_refund_id UK
 createPaymentIntent · confirmPayment · refundPayment · verifyWebhook · parseWebhook · getPayment
 ```
 
-Provider-neutral by design; the port is `payment/PaymentProvider` and each implementation lives in `payment/<provider>/`.
+Provider-neutral by design; the port is `payment/service/PaymentProvider` and each implementation lives in `payment/<provider>/`.
 
 ### Webhook handling
 

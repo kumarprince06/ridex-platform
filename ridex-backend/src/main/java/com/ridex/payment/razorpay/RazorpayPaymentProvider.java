@@ -15,7 +15,7 @@ import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
-import com.ridex.payment.PaymentProvider;
+import com.ridex.payment.service.PaymentProvider;
 import com.ridex.shared.exception.ProviderUnavailableException;
 import com.ridex.shared.money.Money;
 

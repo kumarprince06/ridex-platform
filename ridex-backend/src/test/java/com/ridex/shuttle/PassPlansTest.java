@@ -15,14 +15,14 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.notification.OutboxRepository;
-import com.ridex.payment.PaymentProviders;
-import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.notification.repository.OutboxRepository;
+import com.ridex.payment.service.PaymentProviders;
+import com.ridex.payment.enums.PaymentMethod;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shuttle.dto.AdminRouteResponse;
 import com.ridex.shuttle.dto.BookSeatRequest;
 import com.ridex.shuttle.dto.FareMatrixRequest;
@@ -30,6 +30,9 @@ import com.ridex.shuttle.dto.PassPricingRequest;
 import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.StopRequest;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.service.PassService;
+import com.ridex.shuttle.service.ShuttleService;
 
 @IntegrationTest
 class PassPlansTest {

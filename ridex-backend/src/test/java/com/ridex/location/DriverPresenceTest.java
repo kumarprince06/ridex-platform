@@ -13,6 +13,7 @@ import org.springframework.data.redis.core.RedisCallback;
 import org.springframework.data.redis.core.StringRedisTemplate;
 
 import com.ridex.IntegrationTest;
+import com.ridex.location.service.DriverPresence;
 
 /** The pins the rider's map, the shuttle ticket and the ops map are all drawn from. */
 @IntegrationTest

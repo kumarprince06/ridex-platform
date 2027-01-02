@@ -25,27 +25,27 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import com.jayway.jsonpath.JsonPath;
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.driver.DriverDocumentRepository;
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.DriverProfileService;
-import com.ridex.driver.domain.DriverDocument;
-import com.ridex.driver.domain.DriverDocumentStatus;
-import com.ridex.driver.domain.DriverDocumentType;
-import com.ridex.driver.domain.DriverOnboardingStatus;
-import com.ridex.driver.domain.DriverProfile;
-import com.ridex.maps.MapsService;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.driver.repository.DriverDocumentRepository;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.service.DriverProfileService;
+import com.ridex.driver.entity.DriverDocument;
+import com.ridex.driver.enums.DriverDocumentStatus;
+import com.ridex.driver.enums.DriverDocumentType;
+import com.ridex.driver.enums.DriverOnboardingStatus;
+import com.ridex.driver.entity.DriverProfile;
+import com.ridex.maps.service.MapsService;
+import com.ridex.maps.model.RouteEstimate;
 import com.ridex.platform.security.JwtService;
-import com.ridex.rider.RiderProfileService;
-import com.ridex.vehicle.DriverVehicleRepository;
-import com.ridex.vehicle.domain.DriverVehicle;
-import com.ridex.vehicle.domain.VehicleStatus;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.rider.service.RiderProfileService;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
+import com.ridex.vehicle.entity.DriverVehicle;
+import com.ridex.vehicle.enums.VehicleStatus;
+import com.ridex.vehicle.enums.VehicleType;
 
 /**
  * One ride from booking to receipt, through the API both apps call. TripLifecycleTest drives the

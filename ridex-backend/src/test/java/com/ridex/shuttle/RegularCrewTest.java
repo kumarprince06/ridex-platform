@@ -17,12 +17,12 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.driver.DriverEligibility;
-import com.ridex.driver.DriverProfileService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.driver.service.DriverEligibility;
+import com.ridex.driver.service.DriverProfileService;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shuttle.dto.AdminRouteResponse;
 import com.ridex.shuttle.dto.AssignDepartureRequest;
@@ -30,10 +30,12 @@ import com.ridex.shuttle.dto.FareMatrixRequest;
 import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.StopRequest;
-import com.ridex.vehicle.DriverVehicleRepository;
-import com.ridex.vehicle.domain.DriverVehicle;
-import com.ridex.vehicle.domain.VehicleStatus;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.repository.DriverVehicleRepository;
+import com.ridex.vehicle.entity.DriverVehicle;
+import com.ridex.vehicle.enums.VehicleStatus;
+import com.ridex.vehicle.enums.VehicleType;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.service.ShuttleService;
 
 @IntegrationTest
 class RegularCrewTest {

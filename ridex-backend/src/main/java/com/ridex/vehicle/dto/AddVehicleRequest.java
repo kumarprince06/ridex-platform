@@ -1,6 +1,6 @@
 package com.ridex.vehicle.dto;
 
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.enums.VehicleType;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;

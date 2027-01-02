@@ -4,8 +4,8 @@ import java.time.Instant;
 import java.util.List;
 
 import com.ridex.pricing.dto.FareLineResponse;
-import com.ridex.ride.domain.RideStatus;
-import com.ridex.trip.domain.ActorType;
+import com.ridex.ride.enums.RideStatus;
+import com.ridex.trip.enums.ActorType;
 
 /**
  * One ride, with how it got to where it is and what it was charged.

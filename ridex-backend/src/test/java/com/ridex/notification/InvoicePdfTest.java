@@ -7,6 +7,7 @@ import java.nio.file.Path;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import com.ridex.notification.service.InvoicePdf;
 
 /**
  * The invoice is the one document that leaves the platform and lands in front of people who have

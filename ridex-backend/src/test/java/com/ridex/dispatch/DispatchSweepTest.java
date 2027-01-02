@@ -11,6 +11,7 @@ import java.time.Instant;
 import java.util.EnumSet;
 import java.util.List;
 
+import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -18,25 +19,28 @@ import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.util.ReflectionTestUtils;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.dispatch.domain.OfferStatus;
-import com.ridex.driver.DriverProfileRepository;
-import com.ridex.driver.DriverProfileService;
-import com.ridex.driver.domain.DriverOnboardingStatus;
-import com.ridex.driver.domain.DriverProfile;
-import com.ridex.location.DriverPresence;
-import com.ridex.maps.MapsService;
-import com.ridex.maps.domain.RouteEstimate;
-import com.ridex.pricing.FareEstimateService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.dispatch.enums.OfferStatus;
+import com.ridex.driver.repository.DriverProfileRepository;
+import com.ridex.driver.service.DriverProfileService;
+import com.ridex.driver.enums.DriverOnboardingStatus;
+import com.ridex.driver.entity.DriverProfile;
+import com.ridex.location.service.DriverPresence;
+import com.ridex.maps.service.MapsService;
+import com.ridex.maps.model.RouteEstimate;
+import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.ride.RideRequestRepository;
-import com.ridex.ride.RideRequestService;
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.repository.RideRequestRepository;
+import com.ridex.ride.service.RideRequestService;
+import com.ridex.ride.enums.RideStatus;
 import com.ridex.ride.dto.CreateRideRequest;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
+import com.ridex.dispatch.scheduler.DispatchSweep;
+import com.ridex.dispatch.service.OfferNotifier;
+import com.ridex.dispatch.repository.RideOfferRepository;
 
 @IntegrationTest
 class DispatchSweepTest {
@@ -61,6 +65,13 @@ class DispatchSweepTest {
     // The test class is not @Transactional on purpose, so a modifying query needs its own.
     @Autowired private org.springframework.transaction.support.TransactionTemplate transactions;
     @Autowired private io.micrometer.core.instrument.MeterRegistry meterRegistry;
+
+    // A setField on the shared singleton outlives this test and leaks into every
+// other test class that reuses the cached Spring context.
+    @AfterEach
+    void restoreSearchTimeout() {
+        ReflectionTestUtils.setField(dispatchSweep, "searchTimeoutSeconds", 180L);
+    }
 
     private String riderUserId;
 

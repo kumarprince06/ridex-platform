@@ -15,17 +15,17 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.notification.OutboxRepository;
-import com.ridex.payment.PaymentProviders;
-import com.ridex.payment.PaymentRepository;
-import com.ridex.payment.RefundService;
-import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.points.PointsService;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.notification.repository.OutboxRepository;
+import com.ridex.payment.service.PaymentProviders;
+import com.ridex.payment.repository.PaymentRepository;
+import com.ridex.payment.service.RefundService;
+import com.ridex.payment.enums.PaymentMethod;
+import com.ridex.points.service.PointsService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shuttle.dto.AdminRouteResponse;
@@ -35,6 +35,11 @@ import com.ridex.shuttle.dto.PassPricingRequest;
 import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.StopRequest;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.repository.PassRepository;
+import com.ridex.shuttle.service.PassService;
+import com.ridex.shuttle.repository.ShuttleBookingRepository;
+import com.ridex.shuttle.service.ShuttleService;
 
 @IntegrationTest
 class RefundsTest {
@@ -105,7 +110,7 @@ class RefundsTest {
                 .isInstanceOf(ValidationException.class);
         refundService.refundAsPoints(paymentId, 4000, "The rest", null);
         assertThat(paymentRepository.findById(paymentId).orElseThrow().getStatus())
-                .isEqualTo(com.ridex.payment.domain.PaymentStatus.REFUNDED);
+                .isEqualTo(com.ridex.payment.enums.PaymentStatus.REFUNDED);
     }
 
     private BookSeatRequest seat(String label) {

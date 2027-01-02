@@ -3,9 +3,9 @@ package com.ridex.support.dto;
 import java.time.Instant;
 import java.util.List;
 
-import com.ridex.support.domain.TicketCategory;
-import com.ridex.support.domain.TicketPriority;
-import com.ridex.support.domain.TicketStatus;
+import com.ridex.support.enums.TicketCategory;
+import com.ridex.support.enums.TicketPriority;
+import com.ridex.support.enums.TicketStatus;
 
 public record TicketResponse(
         String id,

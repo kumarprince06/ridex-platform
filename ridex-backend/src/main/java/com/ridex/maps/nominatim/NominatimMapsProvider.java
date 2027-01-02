@@ -12,9 +12,9 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.client.RestClientException;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.ridex.maps.MapsProvider;
-import com.ridex.maps.domain.GeoLocation;
-import com.ridex.maps.domain.RouteEstimate;
+import com.ridex.maps.service.MapsProvider;
+import com.ridex.maps.model.GeoLocation;
+import com.ridex.maps.model.RouteEstimate;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ProviderUnavailableException;
 import com.ridex.shared.exception.ValidationException;

@@ -2,9 +2,9 @@ package com.ridex.vehicle.dto;
 
 import java.time.Instant;
 
-import com.ridex.vehicle.domain.DriverVehicle;
-import com.ridex.vehicle.domain.VehicleStatus;
-import com.ridex.vehicle.domain.VehicleType;
+import com.ridex.vehicle.entity.DriverVehicle;
+import com.ridex.vehicle.enums.VehicleStatus;
+import com.ridex.vehicle.enums.VehicleType;
 
 public record VehicleResponse(
         String id,

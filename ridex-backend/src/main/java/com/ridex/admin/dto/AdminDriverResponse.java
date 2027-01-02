@@ -3,7 +3,7 @@ package com.ridex.admin.dto;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import com.ridex.driver.domain.DriverOnboardingStatus;
+import com.ridex.driver.enums.DriverOnboardingStatus;
 
 public record AdminDriverResponse(
         String driverId,

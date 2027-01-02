@@ -16,24 +16,25 @@ import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.maps.MapsService;
-import com.ridex.maps.domain.RouteEstimate;
-import com.ridex.pricing.FareEstimateRepository;
-import com.ridex.pricing.FareEstimateService;
-import com.ridex.pricing.domain.FareEstimate;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.maps.service.MapsService;
+import com.ridex.maps.model.RouteEstimate;
+import com.ridex.pricing.repository.FareEstimateRepository;
+import com.ridex.pricing.service.FareEstimateService;
+import com.ridex.pricing.entity.FareEstimate;
 import com.ridex.pricing.dto.EstimateRequest;
-import com.ridex.ride.domain.RideStatus;
-import com.ridex.ride.domain.CancellationReason;
+import com.ridex.ride.enums.RideStatus;
+import com.ridex.ride.enums.CancellationReason;
 import com.ridex.ride.dto.CancelRideRequest;
 import com.ridex.ride.dto.CreateRideRequest;
 import com.ridex.ride.dto.RideResponse;
-import com.ridex.rider.RiderProfileService;
+import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;
+import com.ridex.ride.service.RideRequestService;
 
 @IntegrationTest
 @Transactional

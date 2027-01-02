@@ -19,12 +19,12 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.User;
-import com.ridex.auth.domain.UserRole;
-import com.ridex.auth.domain.UserStatus;
-import com.ridex.driver.DriverProfileService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.entity.User;
+import com.ridex.auth.enums.UserRole;
+import com.ridex.auth.enums.UserStatus;
+import com.ridex.driver.service.DriverProfileService;
 import com.ridex.platform.security.JwtService;
 
 /**

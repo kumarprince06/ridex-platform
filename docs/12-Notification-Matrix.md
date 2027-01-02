@@ -27,26 +27,26 @@ account - a verification code goes to somebody who has none yet, and must.
 
 | Event | Channels | In the app's feed | Raised by |
 |---|---|---|---|
-| `VERIFY_ACCOUNT` | Email | No | `auth/AuthService` |
-| `RESET_PASSWORD` | Email | No | `auth/AuthService` |
-| `ACCOUNT_EXISTS` | Email | No | `auth/AuthService` |
-| `SHUTTLE_DEPARTURE_CANCELLED` | Email + Push | Yes | `shuttle/ShuttleService` |
-| `REFUNDED_AS_POINTS` | Email + Push | Yes | `admin/AdminRefundController`, `payment/RefundService` |
-| `SHUTTLE_BOOKED` | Email + Push | Yes | `shuttle/ShuttleService` |
-| `SHUTTLE_INVOICE` | Email + Push | Yes | `shuttle/ShuttleService` |
-| `SHUTTLE_STARTED` | Push | Yes | `shuttle/ShuttleRunService` |
-| `SHUTTLE_TWO_STOPS_AWAY` | Push | Yes | `shuttle/ShuttleRunService` |
-| `SHUTTLE_ARRIVING` | Push | Yes | `shuttle/ShuttleRunService` |
-| `SHUTTLE_BOARDED` | Push | Yes | `shuttle/DriverShuttleService` |
-| `WELCOME` | Email | No | `auth/AuthService` |
-| `DRIVER_UNDER_REVIEW` | Email + Push | Yes | `driver/DriverOnboardingService` |
-| `DRIVER_APPROVED` | Email + Push | Yes | `admin/AdminDriverController`, `driver/DriverOnboardingService` |
-| `DRIVER_REJECTED` | Email + Push | Yes | `admin/AdminDriverController`, `driver/DriverOnboardingService` |
-| `DRIVER_SUSPENDED` | Email + Push | Yes | `admin/AdminDriverController`, `driver/DriverOnboardingService` |
-| `DOCUMENT_APPROVED` | Email + Push | Yes | `admin/AdminDriverController`, `driver/DriverDocumentService` |
-| `DOCUMENT_REJECTED` | Email + Push | Yes | `admin/AdminDriverController`, `driver/DriverDocumentService` |
-| `RIDE_RECEIPT` | Email + Push | Yes | `trip/TripService` |
-| `RIDE_CANCELLED_BY_DRIVER` | Push | Yes | `ride/RideRequestService` |
+| `VERIFY_ACCOUNT` | Email | No | `auth/service/AuthService` |
+| `RESET_PASSWORD` | Email | No | `auth/service/AuthService` |
+| `ACCOUNT_EXISTS` | Email | No | `auth/service/AuthService` |
+| `SHUTTLE_DEPARTURE_CANCELLED` | Email + Push | Yes | `shuttle/service/ShuttleService` |
+| `REFUNDED_AS_POINTS` | Email + Push | Yes | `admin/controller/AdminRefundController`, `payment/service/RefundService` |
+| `SHUTTLE_BOOKED` | Email + Push | Yes | `shuttle/service/ShuttleService` |
+| `SHUTTLE_INVOICE` | Email + Push | Yes | `shuttle/service/ShuttleService` |
+| `SHUTTLE_STARTED` | Push | Yes | `shuttle/service/ShuttleRunService` |
+| `SHUTTLE_TWO_STOPS_AWAY` | Push | Yes | `shuttle/service/ShuttleRunService` |
+| `SHUTTLE_ARRIVING` | Push | Yes | `shuttle/service/ShuttleRunService` |
+| `SHUTTLE_BOARDED` | Push | Yes | `shuttle/service/DriverShuttleService` |
+| `WELCOME` | Email | No | `auth/service/AuthService` |
+| `DRIVER_UNDER_REVIEW` | Email + Push | Yes | `driver/service/DriverOnboardingService` |
+| `DRIVER_APPROVED` | Email + Push | Yes | `admin/controller/AdminDriverController`, `driver/service/DriverOnboardingService` |
+| `DRIVER_REJECTED` | Email + Push | Yes | `admin/controller/AdminDriverController`, `driver/service/DriverOnboardingService` |
+| `DRIVER_SUSPENDED` | Email + Push | Yes | `admin/controller/AdminDriverController`, `driver/service/DriverOnboardingService` |
+| `DOCUMENT_APPROVED` | Email + Push | Yes | `admin/controller/AdminDriverController`, `driver/service/DriverDocumentService` |
+| `DOCUMENT_REJECTED` | Email + Push | Yes | `admin/controller/AdminDriverController`, `driver/service/DriverDocumentService` |
+| `RIDE_RECEIPT` | Email + Push | Yes | `trip/service/TripService` |
+| `RIDE_CANCELLED_BY_DRIVER` | Push | Yes | `ride/service/RideRequestService` |
 
 ## Not built
 

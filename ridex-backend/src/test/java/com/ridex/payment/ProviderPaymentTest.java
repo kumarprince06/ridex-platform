@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
 
-import com.ridex.payment.PaymentProvider.ProviderPayment;
+import com.ridex.payment.service.PaymentProvider.ProviderPayment;
 
 class ProviderPaymentTest {
 

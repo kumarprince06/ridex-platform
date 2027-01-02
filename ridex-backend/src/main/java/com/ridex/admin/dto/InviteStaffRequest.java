@@ -1,6 +1,6 @@
 package com.ridex.admin.dto;
 
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.UserRole;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;

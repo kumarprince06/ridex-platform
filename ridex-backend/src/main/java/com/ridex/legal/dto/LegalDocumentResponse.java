@@ -2,7 +2,7 @@ package com.ridex.legal.dto;
 
 import java.time.Instant;
 
-import com.ridex.legal.LegalDocument;
+import com.ridex.legal.entity.LegalDocument;
 
 public record LegalDocumentResponse(String slug, String title, String body, Instant updatedAt) {
 

@@ -24,7 +24,7 @@ What the RideX backend actually does at runtime, traced from the source: startup
 RideX is one Spring Boot process (a modular monolith). Each feature is a package under `com.ridex`: `auth`, `ride`, `dispatch`, `trip`, `payment`, `shuttle` and so on. They share one PostgreSQL schema and one Redis. There are no message brokers and no other services. All asynchronous work happens in one of three ways:
 
 - **Seven `@Scheduled` jobs** on Spring's default single scheduler thread (the dispatch sweep, the outbox, the payment order worker, stale-pin eviction, shuttle hold expiry, document expiry, and refresh-token cleanup).
-- **Two manual `TransactionSynchronization.afterCommit` hooks**: `dispatch/DispatchTrigger#afterCommit` and `shuttle/ShuttleRunService#publish`.
+- **Two manual `TransactionSynchronization.afterCommit` hooks**: `dispatch/service/DispatchTrigger#afterCommit` and `shuttle/service/ShuttleRunService#publish`.
 - **STOMP server push** through Spring's in-memory simple broker.
 
 There is **no** `@Async`, no `@EventListener`, no `ApplicationEventPublisher`, no Kafka or RabbitMQ, and no cache abstraction.
@@ -71,9 +71,9 @@ flowchart LR
 |---|---|---|
 | HTTP API | 33 `@RestController` classes under `/api/v1/**` ([map](#22-class--component-dependency-map)) | Tomcat request threads, synchronously |
 | Auth | `platform/security/*`, `auth/*` | In the filter chain, per request |
-| Persistence | Spring Data JPA repositories; `NamedParameterJdbcTemplate` only in `admin/AdminSearch` and `wallet/AdminWalletQueries` | Request thread or scheduler thread |
+| Persistence | Spring Data JPA repositories; `NamedParameterJdbcTemplate` only in `admin/service/AdminSearch` and `wallet/service/AdminWalletQueries` | Request thread or scheduler thread |
 | Hot state | Redis: driver GEO presence, rate limits, maps budget, shuttle live position | Inline, no async |
-| Side effects | `notification/Notifier` writes outbox rows; `OutboxDispatcher` sends them | Scheduler thread, every 5 s |
+| Side effects | `notification/service/Notifier` writes outbox rows; `OutboxDispatcher` sends them | Scheduler thread, every 5 s |
 | Realtime | `platform/realtime/*`, `StompOfferNotifier`, `ShuttleRunService#publish` | Server push only; no inbound `@MessageMapping` |
 
 ## 2. Application startup flow
@@ -131,12 +131,12 @@ flowchart TD
     - `SecurityConfig#securityFilterChain` builds the filter chain (see [section 4](#4-security--authentication-runtime)).
     - `WebSocketConfig` registers STOMP on `/ws` with a simple broker on `/topic` and `/queue`.
     - `OpenApiConfig#ridexOpenApi` feeds springdoc at `/v3/api-docs` and `/swagger-ui.html`.
-    - `admin/AuditInterceptor` (an `@Aspect`) wraps every `@Audited` method.
+    - `admin/service/AuditInterceptor` (an `@Aspect`) wraps every `@Audited` method.
 11. **Redis is not contacted at startup.** Lettuce connects lazily on the first command, and `management.health.redis.enabled: false` keeps Redis out of the health check. So a Redis outage never blocks a deploy. It shows up on the first rate-limited, dispatch or location call instead. *[not verified]*
 12. **Metrics export.** When `RIDEX_OTLP_ENABLED=true`, the log shows `Publishing metrics for OtlpMeterRegistry every 1m ...`. The exporter needs both `micrometer-registry-otlp` and `spring-boot-opentelemetry` on the classpath (commit `65eb125`). Without the second one, Boot silently skips it.
 13. **Scheduler.** After refresh, `@EnableScheduling` starts the five jobs ([section 15](#15-scheduled--background-jobs)). There is no `spring.task.scheduling.pool.size`, so they share Boot's default single thread. *[framework]*
-14. **Tomcat starts accepting, then `ApplicationRunner`s run.** `auth/AdminBootstrap#run` (`@Transactional`) creates the first `SUPER_ADMIN` from `RIDEX_BOOTSTRAP_ADMIN_EMAIL` and `RIDEX_BOOTSTRAP_ADMIN_PASSWORD`. It does this only when both are set and no SUPER_ADMIN exists yet.<br>
-    Code: `auth/AdminBootstrap.java:41-62`
+14. **Tomcat starts accepting, then `ApplicationRunner`s run.** `auth/service/AdminBootstrap#run` (`@Transactional`) creates the first `SUPER_ADMIN` from `RIDEX_BOOTSTRAP_ADMIN_EMAIL` and `RIDEX_BOOTSTRAP_ADMIN_PASSWORD`. It does this only when both are set and no SUPER_ADMIN exists yet.<br>
+    Code: `auth/service/AdminBootstrap.java:41-62`
 15. **Ready.** `/actuator/health` returns `{"status":"UP"}`. The Docker `HEALTHCHECK` polls it every 30 s after a 60 s start period. Render runs its own port scan too ("No open ports detected, continuing to scan..." is normal while the context is still starting).
 
 ## 3. HTTP request lifecycle
@@ -196,8 +196,8 @@ sequenceDiagram
 | Authorization (URL) | `authorizeHttpRequests` in `SecurityConfig` | Public: `PUBLIC_ENDPOINTS`, `/actuator/health`, `/ws/**`, swagger. Everything else needs authentication, otherwise `ProblemAuthenticationEntryPoint` returns 401 problem+json. |
 | Binding + validation | DispatcherServlet, Jakarta Validation *[framework]* | `@Valid` on request DTOs. A failure throws `MethodArgumentNotValidException`, which becomes 400 with a per-field `errors` map. |
 | Authorization (method) | `@EnableMethodSecurity`, `@PreAuthorize` (33 uses, mostly class-level) | Role gate per controller. A denial becomes `AccessDeniedException`, then 403 through `GlobalExceptionHandler#handleAccessDenied`. |
-| Controller | e.g. `ride/RideController#create` | Thin. Reads the user id from `@AuthenticationPrincipal JwtPrincipal` (96 uses) and delegates. |
-| Service | e.g. `ride/RideRequestService#create` | Holds `@Transactional`. All business rules live here. |
+| Controller | e.g. `ride/controller/RideController#create` | Thin. Reads the user id from `@AuthenticationPrincipal JwtPrincipal` (96 uses) and delegates. |
+| Service | e.g. `ride/service/RideRequestService#create` | Holds `@Transactional`. All business rules live here. |
 | Response | Jackson 3 (`tools.jackson`) *[framework]* | DTO records serialised to JSON. Errors are RFC 7807 `ProblemDetail`. |
 
 ## 4. Security & authentication runtime
@@ -239,7 +239,7 @@ sequenceDiagram
 - **Access token** (`platform/security/JwtService#buildToken` ~:106). HMAC-SHA via jjwt, keyed with `RIDEX_JWT_SECRET`.
   - Claims: `sub`=userId, `email`, `roles` (sorted), `app` (RIDER / DRIVER / ADMIN), `tokenType`=`"access"`, `iat`, `exp`.
   - Lifetime: `app.jwt.access-expiration-ms` = 900000 (15 minutes).
-- **Roles are scoped to the app.** `auth/domain/AppContext#grantableFrom` intersects the user's roles with the surface they logged into (RIDER, DRIVER, or ADMIN = SUPPORT, OPS_ADMIN and SUPER_ADMIN). A rider token therefore never carries admin roles, even for a user who has both.
+- **Roles are scoped to the app.** `auth/enums/AppContext#grantableFrom` intersects the user's roles with the surface they logged into (RIDER, DRIVER, or ADMIN = SUPPORT, OPS_ADMIN and SUPER_ADMIN). A rider token therefore never carries admin roles, even for a user who has both.
 - **Refresh token**. Not a JWT: 32 random bytes (base64url) stored only as a SHA-256 hash in `refresh_tokens`, one row per login or device.
   - Lifetime: **7 days, hard-coded** as `REFRESH_TOKEN_VALIDITY`. The yml key `app.jwt.refresh-expiration-ms` is not read anywhere.
   - `AuthService#refresh` :259 rotates the token in place and keeps the previous hash. If an already-rotated token is presented again, `AuthSecurityService#respondToTokenReuse` treats it as theft and revokes every session of that user.
@@ -260,7 +260,7 @@ sequenceDiagram
 > **Tracing notes**
 >
 > - `JwtAuthenticationFilter` is a `@Component` with no `FilterRegistrationBean`. Boot probably also registers it as a plain servlet filter. `OncePerRequestFilter` stops it from running twice, but it runs once outside the security chain. *[not verified]*
-> - `admin/AdminPayoutController:29` requires `hasAnyRole('FINANCE','SUPER_ADMIN')`, but `UserRole` has no FINANCE value. In practice only SUPER_ADMIN can run payouts. **[defect]**
+> - `admin/controller/AdminPayoutController:29` requires `hasAnyRole('FINANCE','SUPER_ADMIN')`, but `UserRole` has no FINANCE value. In practice only SUPER_ADMIN can run payouts. **[defect]**
 > - Only `/actuator/health` is exposed and permitted. Boot's default exposure is health only. No other actuator endpoint is reachable.
 
 ### Other auth flows
@@ -312,16 +312,16 @@ sequenceDiagram
   Note over DT: after COMMIT: DispatchService.offerFirstWave
 ```
 
-1. `pricing/RideEstimateController#estimate` handles `POST /api/v1/rides/estimate` (RIDER, and rate-limited). The `EstimateRequest` fields are `@NotNull` with latitude/longitude range checks.
-2. `pricing/FareEstimateService#estimate` (:42, read-write transaction) calls `MapsService#route` once, then for each active `RideType` with a `PricingRule` in force runs `FareCalculator.calculate`. It saves `FareEstimate` plus `FareEstimateLine` rows, with `expiresAt = now + 5 min` (`QUOTE_VALIDITY` :29).
-3. `ride/RideController#create` handles `POST /api/v1/rides` and returns 201. `CreateRideRequest` has `@NotBlank estimateId`, addresses of at most 255 characters, `@Min(0) redeemPoints`, and `paymentMethod` (null means CASH).
-4. `ride/RideRequestService#create` :76, `@Transactional`, runs these checks and writes in order:
+1. `pricing/controller/RideEstimateController#estimate` handles `POST /api/v1/rides/estimate` (RIDER, and rate-limited). The `EstimateRequest` fields are `@NotNull` with latitude/longitude range checks.
+2. `pricing/service/FareEstimateService#estimate` (:42, read-write transaction) calls `MapsService#route` once, then for each active `RideType` with a `PricingRule` in force runs `FareCalculator.calculate`. It saves `FareEstimate` plus `FareEstimateLine` rows, with `expiresAt = now + 5 min` (`QUOTE_VALIDITY` :29).
+3. `ride/controller/RideController#create` handles `POST /api/v1/rides` and returns 201. `CreateRideRequest` has `@NotBlank estimateId`, addresses of at most 255 characters, `@Min(0) redeemPoints`, and `paymentMethod` (null means CASH).
+4. `ride/service/RideRequestService#create` :76, `@Transactional`, runs these checks and writes in order:
    - `OutstandingPayments#requireNoneFor`: 409 if an earlier ride payment is still unpaid;
    - estimate owned by this rider (else 404), not expired (else 409), not already used (else 409);
    - builds the `RideRequest` from the estimate's coordinates and fare;
    - `transitionTo(SEARCHING)`, save;
    - optionally redeems points.
-5. `dispatch/DispatchTrigger#afterCommit` registers a `TransactionSynchronization`. Offers go out only after the ride row is committed, so a driver can never be offered a ride that later rolls back. If the first wave throws, it's logged and the dispatch sweep takes over.
+5. `dispatch/service/DispatchTrigger#afterCommit` registers a `TransactionSynchronization`. Offers go out only after the ride row is committed, so a driver can never be offered a ride that later rolls back. If the first wave throws, it's logged and the dispatch sweep takes over.
 
 > **What create does not do**
 >
@@ -368,13 +368,13 @@ sequenceDiagram
 
 | Step | Code | Detail |
 |---|---|---|
-| Find candidates | `dispatch/DispatchService#offerRide` :73 (`REQUIRES_NEW`) | Returns if the ride is not SEARCHING. `DriverPresence#nearby` runs one GEOSEARCH for twice the limit, then one ZMSCORE on `drivers:seen` and drops anything older than 2 min. Skips drivers already offered this ride. |
+| Find candidates | `dispatch/service/DispatchService#offerRide` :73 (`REQUIRES_NEW`) | Returns if the ride is not SEARCHING. `DriverPresence#nearby` runs one GEOSEARCH for twice the limit, then one ZMSCORE on `drivers:seen` and drops anything older than 2 min. Skips drivers already offered this ride. |
 | Eligibility | `DispatchService#isEligible` ~:185 | On duty, onboarding APPROVED, `DriverWalletService#blockedReason == null`. Documents and vehicle are checked earlier, when the driver goes on duty (`DriverEligibility#blockedReason`). |
 | Offer row | `RideOffer` → `ride_offers` | `OfferStatus`: OFFERED, ACCEPTED, REJECTED, EXPIRED, SUPERSEDED. `uk_ride_offers_ride_driver` allows one offer per ride per driver. |
 | Deliver | `platform/realtime/StompOfferNotifier#offered` | `convertAndSendToUser(driverId, "/queue/offers", offer)`, sent before the `REQUIRES_NEW` transaction commits. Also readable via `GET /api/v1/driver/offers`, which is the reconnect path. |
 | Accept | `DispatchService#accept` :123 | The winner is decided by `RideRequestRepository#assignDriver`, a conditional UPDATE. Then `RideOfferRepository#claim`, which must update one row or the accept throws 409 and rolls back (the sweep may have expired the offer while the accept queued on the ride), `#supersedeOthers`, `TripService#createForAssignedRide`, and `taken` on `/topic/rides/{rideId}`. |
 | Reject | `DispatchService#reject` :164 | Conditional UPDATE to REJECTED. Silent if the offer is no longer OFFERED. |
-| Next wave / give up | `dispatch/DispatchSweep#sweep` | Every 5 s, one transaction per SEARCHING ride: lock the ride (`FOR NO KEY UPDATE SKIP LOCKED`), `expireOverdue` its offers, then if none are live: past 180 s or wave 4, set EXPIRED and send `SEARCH_EXPIRED`; otherwise `offerRide(nextWave)`. A ride that throws rolls back alone. |
+| Next wave / give up | `dispatch/scheduler/DispatchSweep#sweep` | Every 5 s, one transaction per SEARCHING ride: lock the ride (`FOR NO KEY UPDATE SKIP LOCKED`), `expireOverdue` its offers, then if none are live: past 180 s or wave 4, set EXPIRED and send `SEARCH_EXPIRED`; otherwise `offerRide(nextWave)`. A ride that throws rolls back alone. |
 
 ### Concurrency controls
 
@@ -419,15 +419,15 @@ flowchart TD
 ```
 
 - **Why two keys.** GEO set members have no per-member TTL, so `drivers:seen` (a sorted set scored by last ping, epoch ms) sits beside the pins. Reads drop anything older than 2 minutes (`STALE_AFTER`). `StaleLocationEvictionSweep` removes stale and orphaned pins from both sets every 30 s, in one Lua script.<br>
-  Code: `location/DriverPresence.java`
+  Code: `location/service/DriverPresence.java`
 - **No fallback.** `DriverPresence` has no try/catch. When Redis is down, going on duty, location updates and ride responses throw. The first dispatch wave's error is caught in `DispatchTrigger`, and the sweep catches its own per-ride errors.
 - **Consistency.** `on_duty` in PostgreSQL and membership in the Redis GEO set are written by separate systems with no shared transaction. If `setDuty` commits but the Redis write fails, the driver shows as on duty but is never found. Since `report` runs inside the transaction and throws first, the more likely outcome is a rollback. *[not verified]*
-- **Live trip feed.** While the driver is on a trip (DRIVER_ASSIGNED to TRIP_STARTED), each ping is also pushed to `/topic/trips/{tripId}/location` by `trip/TripLocationBroadcaster`. Pings arrive over HTTP or as a STOMP SEND to `/app/driver/location` (`dispatch/DriverLocationSocket`); both go through `DriverDutyService#reportLocation`.
+- **Live trip feed.** While the driver is on a trip (DRIVER_ASSIGNED to TRIP_STARTED), each ping is also pushed to `/topic/trips/{tripId}/location` by `trip/service/TripLocationBroadcaster`. Pings arrive over HTTP or as a STOMP SEND to `/app/driver/location` (`dispatch/controller/DriverLocationSocket`); both go through `DriverDutyService#reportLocation`.
 - **Shuttles differ.** Shuttle positions go through `ShuttleRunService#reportPosition` to `ShuttleLiveStore` and *are* pushed to riders on `/topic/shuttle-trips/{tripId}` ([section 16](#16-websocket--stomp-runtime-flow)).
 
 ## 8. Ride state machine
 
-`ride/domain/RideStatus` owns the transition table. `RideRequest#transitionTo` calls `status.require(next)`, which throws `ConflictException` (409) for an illegal move. `Trip` has no status of its own; it records timestamps (`arrivedAt`, `startedAt`) and writes `TripStatusHistory` rows.
+`ride/enums/RideStatus` owns the transition table. `RideRequest#transitionTo` calls `status.require(next)`, which throws `ConflictException` (409) for an illegal move. `Trip` has no status of its own; it records timestamps (`arrivedAt`, `startedAt`) and writes `TripStatusHistory` rows.
 
 **Diagram: RideStatus as coded**
 
@@ -478,7 +478,7 @@ stateDiagram-v2
 
 | Entity | Values | Where enforced |
 |---|---|---|
-| Driver onboarding | REGISTERED → PROFILE_SUBMITTED → DOCUMENTS_SUBMITTED → UNDER_REVIEW → APPROVED \| REJECTED; APPROVED → SUSPENDED → APPROVED \| REJECTED | `driver/domain/DriverOnboardingStatus#canTransitionTo`; `DriverOnboardingService` |
+| Driver onboarding | REGISTERED → PROFILE_SUBMITTED → DOCUMENTS_SUBMITTED → UNDER_REVIEW → APPROVED \| REJECTED; APPROVED → SUSPENDED → APPROVED \| REJECTED | `driver/enums/DriverOnboardingStatus#canTransitionTo`; `DriverOnboardingService` |
 | Driver document | PENDING_REVIEW, APPROVED, REJECTED, EXPIRED | `DriverDocumentService#review`, `#expireLapsedDocuments` |
 | Shuttle trip | SCHEDULED → RUNNING → COMPLETED, or CANCELLED (plain strings) | `ShuttleRunService#start/#finish`, `ShuttleService#cancelDeparture` |
 | Shuttle booking | status BOOKED \| CANCELLED; paymentStatus PENDING \| PAID \| EXPIRED \| POINTS_CREDITED; boarding is the `boarded_at` timestamp | `ShuttleService`, `DriverShuttleService#board` |
@@ -487,7 +487,7 @@ stateDiagram-v2
 
 ## 9. Payment runtime flow
 
-`payment/PaymentProvider` has two implementations. `PaymentProviders#forMethod` sends `CASH` to `CashPaymentProvider` and everything else to the provider named by `app.payments.gateway` (default `RAZORPAY`). `RazorpayPaymentProvider` uses a plain `RestClient` (5 s connect, 10 s read, HTTP Basic with the key id and secret, no retries), not the Razorpay SDK.
+`payment/service/PaymentProvider` has two implementations. `PaymentProviders#forMethod` sends `CASH` to `CashPaymentProvider` and everything else to the provider named by `app.payments.gateway` (default `RAZORPAY`). `RazorpayPaymentProvider` uses a plain `RestClient` (5 s connect, 10 s read, HTTP Basic with the key id and secret, no retries), not the Razorpay SDK.
 
 **Diagram: Online ride payment: created at trip completion, confirmed by the client or a webhook**
 
@@ -537,7 +537,7 @@ sequenceDiagram
 
 ### Webhook handling
 
-1. `payment/PaymentWebhookController#receive` takes `POST /api/v1/payments/webhook`. It is public (`PUBLIC_ENDPOINTS` and `@PreAuthorize("permitAll()")`), because only the signature proves who sent it. The body is read as a raw `String`, so the HMAC is computed over the exact bytes Razorpay signed.
+1. `payment/controller/PaymentWebhookController#receive` takes `POST /api/v1/payments/webhook`. It is public (`PUBLIC_ENDPOINTS` and `@PreAuthorize("permitAll()")`), because only the signature proves who sent it. The body is read as a raw `String`, so the HMAC is computed over the exact bytes Razorpay signed.
 2. `RazorpayPaymentProvider#verifyWebhook` ~:145 computes HMAC-SHA256 with `RAZORPAY_WEBHOOK_SECRET` and compares with `MessageDigest.isEqual` (constant time). A blank secret or header, or a mismatch, gives 401 before any parsing. A missing `X-Razorpay-Event-Id` gives 400.
 3. `PaymentWebhookService#handle` :52 runs in one transaction:
    - `existsByProviderAndProviderEventId`: already seen, so reply `duplicate`;
@@ -580,13 +580,13 @@ flowchart LR
   W --> Y["DriverEligibility.blockedReason"]
 ```
 
-- **Write path.** `payment/LedgerService#credit` :35 and `#debit` :41 both go through the private `post`, which skips amounts ≤ 0 and keys that already exist. `uk_ledger_entries_idempotency` (V13) is the backstop. Every entity column is `updatable=false`; the DB requires `amount > 0` and a valid direction.
+- **Write path.** `payment/service/LedgerService#credit` :35 and `#debit` :41 both go through the private `post`, which skips amounts ≤ 0 and keys that already exist. `uk_ledger_entries_idempotency` (V13) is the backstop. Every entity column is `updatable=false`; the DB requires `amount > 0` and a valid direction.
 - **Not strict double-entry.** Each call writes one row. Pairs are posted by convention (for example, cancellation compensation credits the driver and debits the platform). Some are single-sided: `TRIP_EARNING`, and `WALLET_TOPUP` with no balancing entry. The RIDER account type is never used.
 - **Balance.** `LedgerRepository#balanceOf` is `SUM(CASE direction='CREDIT' THEN amount ELSE -amount)`. It is always consistent with the entries because nothing is cached.
 - **Wallet rule.** `DriverWalletService#wallet` :167: `limit = driver.wallet.min-balance` (default −₹50). A driver below the limit is `blocked` and gets no offers and cannot go on duty. Cash trips drive the balance negative through `CASH_COLLECTED`, because the driver already holds the platform's commission in cash.
 - **Top-up concurrency.** The Razorpay order is created before `saveAndFlush`. Two racing requests with the same `Idempotency-Key` both create an order, and the loser's row then fails with 409 on `uk_driver_wallet_topups_idempotency`.
 - **Rider dues.** `PaymentService#recordDue` :125 is idempotent per `(source_type, source_id)`. Dues are added to the next `settleTrip` and marked SETTLED immediately, even when that payment is still PROCESSING.
-- **Points.** `points/PointsService`. `point_entries` is a signed append-only log with `uk_point_entries_idempotency`. `redeem` :262 caps the spend at `min(requested, balance, fare, 5000)`. The balance check isn't locked, so two concurrent redemptions could overspend. *[not verified]*
+- **Points.** `points/service/PointsService`. `point_entries` is a signed append-only log with `uk_point_entries_idempotency`. `redeem` :262 caps the spend at `min(requested, balance, fare, 5000)`. The balance check isn't locked, so two concurrent redemptions could overspend. *[not verified]*
 
 > **Payout note**
 >
@@ -598,13 +598,13 @@ Redis is **not a cache** here. It holds short-lived coordination state that is f
 
 | Key | Type / value | TTL | Commands | Written / read by | If Redis is down |
 |---|---|---|---|---|---|
-| `drivers:online` | GEO set, member = DriverProfile id | none (evicted by sweep) | GEOADD, GEOSEARCH, GEOPOS, ZREM | `location/DriverPresence` via `DriverDutyService`, `DispatchService`, `RideRequestService`, `ShuttleCrew`, `AdminPeopleQueries` | Exception propagates (no try/catch) |
+| `drivers:online` | GEO set, member = DriverProfile id | none (evicted by sweep) | GEOADD, GEOSEARCH, GEOPOS, ZREM | `location/service/DriverPresence` via `DriverDutyService`, `DispatchService`, `RideRequestService`, `ShuttleCrew`, `AdminPeopleQueries` | Exception propagates (no try/catch) |
 | `drivers:seen` | sorted set, member = DriverProfile id, score = last ping (epoch ms) | none (evicted by sweep) | ZADD, ZMSCORE, ZRANGEBYSCORE, ZREM | `DriverPresence`, `StaleLocationEvictionSweep` | Same |
 | `rl:ip:{ip}:{uri}` | counter | 1 min | INCR, EXPIRE on first hit | `platform/ratelimit/RateLimiter#tryConsume` from `RateLimitFilter` | **Fails open**: WARN logged, request allowed |
 | `rl:login:{email}` | counter (every attempt, reset on success) | 15 min | INCR, EXPIRE, DEL | `AuthService#login` :189, `#resetPassword` | Fails open |
-| `maps:route:{pLat},{pLng}:{dLat},{dLng}` | JSON `RouteEstimate`, coordinates to 4 decimals | 5 min | GET, SET EX | `maps/RouteCache` from `MapsService#route` | Treated as a miss; the provider is called |
-| `maps:calls:google-maps:{yyyy-MM-dd}` | counter | 2 days | INCR, EXPIRE | `maps/DailyCallBudget#tryConsume` from `GoogleMapsProvider#requireBudget` | Exception propagates out of `MapsService`; no fallback to ORS **[risk]** |
-| `shuttle:live:{tripId}` | hash lat, lng, heading, at | 2 min (refreshed) | HSET, EXPIRE, HGETALL, DEL | `shuttle/ShuttleLiveStore` from `ShuttleRunService` | Exception propagates |
+| `maps:route:{pLat},{pLng}:{dLat},{dLng}` | JSON `RouteEstimate`, coordinates to 4 decimals | 5 min | GET, SET EX | `maps/service/RouteCache` from `MapsService#route` | Treated as a miss; the provider is called |
+| `maps:calls:google-maps:{yyyy-MM-dd}` | counter | 2 days | INCR, EXPIRE | `maps/service/DailyCallBudget#tryConsume` from `GoogleMapsProvider#requireBudget` | Exception propagates out of `MapsService`; no fallback to ORS **[risk]** |
+| `shuttle:live:{tripId}` | hash lat, lng, heading, at | 2 min (refreshed) | HSET, EXPIRE, HGETALL, DEL | `shuttle/service/ShuttleLiveStore` from `ShuttleRunService` | Exception propagates |
 | `shuttle:broadcast:{tripId}` | string "1" | 5 s | SET NX EX | `ShuttleLiveStore#claimBroadcast` | Exception propagates |
 
 **Diagram: Who touches Redis**
@@ -700,7 +700,7 @@ flowchart TD
 
 | Transaction | External call | Worst-case hold | Consequence |
 |---|---|---|---|
-| `FareEstimateService#estimate` | Google Distance Matrix, then ORS | ~5 s + 8 s | A DB connection is held idle. With a pool of 5, a few slow estimates starve other requests. The same trip (coordinates to 4 decimals) is answered from `maps:route:*` in Redis for 5 min (`maps/RouteCache`). |
+| `FareEstimateService#estimate` | Google Distance Matrix, then ORS | ~5 s + 8 s | A DB connection is held idle. With a pool of 5, a few slow estimates starve other requests. The same trip (coordinates to 4 decimals) is answered from `maps:route:*` in Redis for 5 min (`maps/service/RouteCache`). |
 | `ShuttleService#book`, `PassService#buy`, `DriverWalletService#startTopUp` | Razorpay `POST /v1/orders` | 15 s | A later rollback orphans the order. |
 | `*#confirm*` (ride, shuttle, pass, top-up) | Razorpay `GET /v1/payments/{id}` | 15 s | If the DB write fails after capture, the webhook is the recovery path. |
 | `OutboxDispatcher#dispatchPending` | SMTP and Expo for up to 50 rows | 50 × (5 s SMTP timeouts) | Row locks and a connection are held for the whole batch. |
@@ -756,13 +756,13 @@ All seven jobs share Boot's default scheduler, which has **one thread**. A slow 
 
 | Job | Trigger | Switch | What it does | Touches |
 |---|---|---|---|---|
-| `dispatch/DispatchSweep#scheduledSweep` :53 | fixedDelay `app.dispatch.sweep-ms` = 5000 | `app.dispatch.sweep-enabled` (off in tests) | Expires overdue offers, advances waves, expires stale searches | PostgreSQL, Redis GEO, STOMP |
-| `payment/PaymentOrderWorker#scheduledDrain` | fixedDelay `app.payments.dispatch-ms` = 2000 | `app.payments.dispatch-enabled` (off in tests) | Opens Razorpay orders for CREATED trip payments, one row per transaction; backoff 2^n s + jitter, FAILED after 8 attempts | PostgreSQL, Razorpay |
-| `location/StaleLocationEvictionSweep#evict` | fixedDelay `app.location.eviction-ms` = 30000 | `app.location.eviction-enabled` (off in tests) | Removes pins with no ping for 2 min from `drivers:online` and `drivers:seen` | Redis |
-| `notification/OutboxDispatcher#dispatchPending` :46 | fixedDelay `app.outbox.poll-ms` = 5000 | `app.outbox.enabled` (off in tests) | Sends up to 50 outbox rows | PostgreSQL, SMTP, Expo |
-| `shuttle/ShuttleService#releaseExpiredHolds` :521 | fixedDelay `app.shuttle.hold-sweep-ms` = 60000 | none | Unpaid seats past their 10-minute hold become CANCELLED / EXPIRED; the payment is voided | PostgreSQL |
-| `driver/DriverDocumentService#expireLapsedDocuments` :165 | fixedDelay `app.documents.expiry-sweep-ms` = 3600000 | none | APPROVED documents past `expiresAt` become EXPIRED | PostgreSQL |
-| `auth/ExpiredTokenCleanup#deleteExpiredRefreshTokens` | cron `0 30 3 * * *` (03:30 in the JVM zone, Asia/Kolkata) | none | Deletes refresh tokens that expired more than 7 days ago | PostgreSQL |
+| `dispatch/scheduler/DispatchSweep#scheduledSweep` :53 | fixedDelay `app.dispatch.sweep-ms` = 5000 | `app.dispatch.sweep-enabled` (off in tests) | Expires overdue offers, advances waves, expires stale searches | PostgreSQL, Redis GEO, STOMP |
+| `payment/scheduler/PaymentOrderWorker#scheduledDrain` | fixedDelay `app.payments.dispatch-ms` = 2000 | `app.payments.dispatch-enabled` (off in tests) | Opens Razorpay orders for CREATED trip payments, one row per transaction; backoff 2^n s + jitter, FAILED after 8 attempts | PostgreSQL, Razorpay |
+| `location/scheduler/StaleLocationEvictionSweep#evict` | fixedDelay `app.location.eviction-ms` = 30000 | `app.location.eviction-enabled` (off in tests) | Removes pins with no ping for 2 min from `drivers:online` and `drivers:seen` | Redis |
+| `notification/scheduler/OutboxDispatcher#dispatchPending` :46 | fixedDelay `app.outbox.poll-ms` = 5000 | `app.outbox.enabled` (off in tests) | Sends up to 50 outbox rows | PostgreSQL, SMTP, Expo |
+| `shuttle/service/ShuttleService#releaseExpiredHolds` :521 | fixedDelay `app.shuttle.hold-sweep-ms` = 60000 | none | Unpaid seats past their 10-minute hold become CANCELLED / EXPIRED; the payment is voided | PostgreSQL |
+| `driver/service/DriverDocumentService#expireLapsedDocuments` :165 | fixedDelay `app.documents.expiry-sweep-ms` = 3600000 | none | APPROVED documents past `expiresAt` become EXPIRED | PostgreSQL |
+| `auth/scheduler/ExpiredTokenCleanup#deleteExpiredRefreshTokens` | cron `0 30 3 * * *` (03:30 in the JVM zone, Asia/Kolkata) | none | Deletes refresh tokens that expired more than 7 days ago | PostgreSQL |
 
 Most jobs are `@Transactional`, so each run is one database transaction. The dispatch sweep and the payment worker instead open one transaction per ride or payment. The only work that runs off both the request thread and the scheduler is the `afterCommit` callback, and that runs on the request thread after the commit.
 
@@ -812,9 +812,9 @@ sequenceDiagram
 
 ## 17. Notification / email runtime flow
 
-- **Templates are Java.** `notification/NotificationTemplates#render` is a switch on the event type. `src/main/resources/mail/` holds only `logo.png`. An unknown event type throws. Because `notifyUser` renders synchronously, that exception rolls back the business transaction.
-- **Email.** `notification/EmailChannel#send` uses `JavaMailSender`. It sends multipart text + HTML, with the inline logo as CID `ridex-logo` and an optional attachment. From address: `RIDEX_MAIL_FROM` / `RIDEX_MAIL_FROM_NAME`; footer: `RIDEX_MAIL_SUPPORT`. SMTP timeouts are 5 s. On Render the relay is Brevo on port 2525 with STARTTLS.
-- **PDF invoice.** `notification/InvoicePdf#render` (PDFBox) runs at *send* time for `SHUTTLE_INVOICE` only, and is attached as `ridex-invoice-<ref>.pdf`. The ride receipt is HTML only.
+- **Templates are Java.** `notification/service/NotificationTemplates#render` is a switch on the event type. `src/main/resources/mail/` holds only `logo.png`. An unknown event type throws. Because `notifyUser` renders synchronously, that exception rolls back the business transaction.
+- **Email.** `notification/service/EmailChannel#send` uses `JavaMailSender`. It sends multipart text + HTML, with the inline logo as CID `ridex-logo` and an optional attachment. From address: `RIDEX_MAIL_FROM` / `RIDEX_MAIL_FROM_NAME`; footer: `RIDEX_MAIL_SUPPORT`. SMTP timeouts are 5 s. On Render the relay is Brevo on port 2525 with STARTTLS.
+- **PDF invoice.** `notification/service/InvoicePdf#render` (PDFBox) runs at *send* time for `SHUTTLE_INVOICE` only, and is attached as `ridex-invoice-<ref>.pdf`. The ride receipt is HTML only.
 - **Push.** `notification/push/PushChannel#send` posts to Expo at `https://exp.host/--/api/v2/push/send` (5 s timeouts, no credential), once per device token from `device_tokens`. Tokens are registered through `PUT /api/v1/devices`. Expo's per-ticket errors are not read. A user with no devices counts as success.
 - **SMS.** `SmsChannel` is a stub that only logs. No code enqueues SMS.
 - **In-app feed.** `notifyUser` also writes `user_notifications`, which is read by `NotificationFeedService` (`/api/v1/notifications`).
@@ -944,16 +944,16 @@ This request touches the most layers: `POST /api/v1/driver/offers/{offerId}/acce
    Code: `platform/security/JwtAuthenticationFilter, JwtService ~:78, JwtPrincipal`
 5. **AuthorizationFilter**: the path isn't public, and the caller is authenticated, so it continues.
 6. **DispatcherServlet** maps the request to `DriverDispatchController` and binds `@PathVariable offerId` and `@AuthenticationPrincipal JwtPrincipal`.<br>
-   Code: `dispatch/DriverDispatchController`
+   Code: `dispatch/controller/DriverDispatchController`
 7. **Method security**: class-level `@PreAuthorize("hasRole('DRIVER')")` passes.
 8. **Controller** resolves the caller's DriverProfile and calls `DispatchService#accept`.
 9. **Transaction begins.** The `@Transactional` proxy borrows a Hikari connection and turns autocommit off.<br>
-   Code: `dispatch/DispatchService#accept :123`
+   Code: `dispatch/service/DispatchService#accept :123`
 10. **Load and check the offer.** `RideOfferRepository#findByIdAndDriverId` (SELECT), then `offer.isLiveAt(now)`. A dead offer gives 409.
 11. **The race is decided here.** `RideRequestRepository#assignDriver` runs `UPDATE ride_requests SET status='DRIVER_ASSIGNED', assigned_driver_id=?, assigned_at=? WHERE id=? AND status='SEARCHING'`. Zero rows means another driver won: `ConflictException`, 409, rollback.
 12. **Offer bookkeeping.** `RideOfferRepository#claim` (to ACCEPTED), then `#supersedeOthers` (other live offers to SUPERSEDED). Both are conditional UPDATEs.
 13. **Trip.** `TripService#createForAssignedRide` :84 joins the transaction. It generates the pickup code (`OtpGenerator`), stores its BCrypt hash plus the plaintext in `trips.pickup_code`, saves the `Trip`, and records `TripStatusHistory(null → DRIVER_ASSIGNED)`. The INSERTs are queued until flush.<br>
-    Code: `trip/TripService#createForAssignedRide :84`
+    Code: `trip/service/TripService#createForAssignedRide :84`
 14. **Realtime.** `StompOfferNotifier#taken` sends `OFFER_TAKEN` to `/topic/rides/{rideId}`. This happens before commit; if the commit then fails, subscribers have already been told.<br>
     Code: `platform/realtime/StompOfferNotifier#taken`
 15. **Commit.** Hibernate flushes: INSERT `trips` (`uk_trips_ride_request` is the backstop) and INSERT `trip_status_history`. COMMIT. The connection goes back to Hikari.
@@ -999,25 +999,29 @@ flowchart LR
   admin --> settings["platform.settings"]
 ```
 
-The edges were derived from the service calls traced above; imports were not exhaustively scanned. `payment` and `shuttle` depend on each other: the webhook settles seats, and seats start payments. ArchUnit (`src/test/.../architecture/PackageStructureTest`) enforces only three rules:
+The edges were derived from the service calls traced above; imports were not exhaustively scanned. `payment` and `shuttle` depend on each other: the webhook settles seats, and seats start payments. ArchUnit (`src/test/.../architecture/PackageStructureTest`) enforces three rules:
 
-- `..domain..` doesn't use Spring or the servlet API;
-- `..domain..` doesn't use `..dto..` or `..platform..`;
-- `auth` doesn't reach into the trip, payment or dispatch domains.
+- layers only call downwards: controllers are used by no layer, services by controllers, services and
+  scheduled jobs, repositories only by services and scheduled jobs;
+- `..entity..`, `..enums..` and `..model..` don't use Spring or the servlet API;
+- controllers never use a repository directly.
+
+Features still call each other's services and read each other's entities, so the cycle above is not
+something ArchUnit prevents.
 
 ### URL → controller
 
 | Base path | Controller | Access |
 |---|---|---|
-| `/api/v1/auth` | `auth/AuthController` | public subset + authenticated |
-| `/api/v1/rides` | `ride/RideController`, `pricing/RideEstimateController` | RIDER |
-| `/api/v1/rider`, `/api/v1/rider/places` | `rider/RiderController`, `places/SavedPlaceController` | RIDER |
-| `/api/v1/shuttle` | `shuttle/ShuttleController` | RIDER |
+| `/api/v1/auth` | `auth/controller/AuthController` | public subset + authenticated |
+| `/api/v1/rides` | `ride/controller/RideController`, `pricing/controller/RideEstimateController` | RIDER |
+| `/api/v1/rider`, `/api/v1/rider/places` | `rider/controller/RiderController`, `places/controller/SavedPlaceController` | RIDER |
+| `/api/v1/shuttle` | `shuttle/controller/ShuttleController` | RIDER |
 | `/api/v1/points`, `/maps`, `/notifications`, `/devices`, `/support/tickets` | `PointsController`, `MapsController`, `NotificationController`, `DeviceTokenController`, `SupportController` | any authenticated |
-| `/api/v1/legal` | `legal/LegalController` | public |
-| `/api/v1/payments/webhook` | `payment/PaymentWebhookController` | public, HMAC-checked |
+| `/api/v1/legal` | `legal/controller/LegalController` | public |
+| `/api/v1/payments/webhook` | `payment/controller/PaymentWebhookController` | public, HMAC-checked |
 | `/api/v1/driver` (+ `/documents`, `/vehicles`, `/earnings`, `/wallet`, `/shuttle`) | `DriverController`, `DriverDispatchController`, `DriverDocumentController`, `VehicleController`, `DriverEarningsController`, `DriverWalletController`, `DriverShuttleController` | DRIVER |
-| `/api/v1/trips` | `trip/TripController` | DRIVER |
+| `/api/v1/trips` | `trip/controller/TripController` | DRIVER |
 | `/api/v1/admin/**` | 12 admin controllers (`AdminQuery`, `AdminDriver`, `AdminShuttle*`, `AdminPass`, `AdminPayout`, `AdminRefund`, `AdminPricing`, `AdminSettings`, `AdminLegal`, `AdminSupport`, `AdminWallet`) | SUPPORT / OPS_ADMIN / SUPER_ADMIN; audited via `@Audited` → `AuditInterceptor` → `AuditWriter` (`REQUIRES_NEW`, only after success) |
 
 ## 23. Runtime failure points
@@ -1029,13 +1033,13 @@ The edges were derived from the service calls traced above; imports were not exh
 | Migration drift | Flyway validate failure, or Hibernate validate failure | Startup aborts | `db/migration`, entity mappings |
 | Redis down | Rate limits disabled; duty, location, dispatch and shuttle live calls fail with 500 | Only `RateLimiter` fails open | WARN "Rate limit check failed" |
 | Razorpay down or unconfigured | 503 on online completion, booking and confirm | Whole transaction rolls back | `ProviderUnavailableException` |
-| Maps down / over budget | Estimate falls back Google → ORS; geocoding → Nominatim | A Redis error in the budget is not a fallback trigger | `maps/MapsService#attempt` |
+| Maps down / over budget | Estimate falls back Google → ORS; geocoding → Nominatim | A Redis error in the budget is not a fallback trigger | `maps/service/MapsService#attempt` |
 | SMTP / Expo down | Notifications delayed; after 6 tries DEAD | Outbox retries with backoff; holds its transaction during sends | `notification_outbox.last_error`, `status='DEAD'` |
 | Slow scheduler job | Dispatch waves and hold expiry lag | All seven jobs share one thread | Log timestamps of each job |
 | Two app instances | STOMP messages lost across instances | In-memory broker; outbox, dispatch sweep and payment worker are multi-instance safe (`SKIP LOCKED`) | `WebSocketConfig` comment |
 | Driver never sees offers live | Offers only appear after polling | User destination is addressed with the DriverProfile id instead of the user id | `DispatchService.java:115` |
 | Late `payment.failed` webhook | A paid payment shows FAILED | No guard in `apply` | `PaymentWebhookService#apply` :108 |
-| Supabase bucket hang | Document upload hangs | No explicit timeout on the bucket `RestClient` | `driver/DocumentStorage` |
+| Supabase bucket hang | Document upload hangs | No explicit timeout on the bucket `RestClient` | `driver/service/DocumentStorage` |
 
 ## 24. Glossary
 

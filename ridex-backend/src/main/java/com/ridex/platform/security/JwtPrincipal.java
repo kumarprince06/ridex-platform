@@ -7,8 +7,8 @@ import org.springframework.security.core.AuthenticatedPrincipal;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 
 public record JwtPrincipal(
         String userId,

@@ -5,8 +5,8 @@ import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.when;
 
-import com.ridex.payment.PaymentProvider;
-import com.ridex.payment.PaymentProviders;
+import com.ridex.payment.service.PaymentProvider;
+import com.ridex.payment.service.PaymentProviders;
 
 /** Seats are prepaid, so shuttle tests need a gateway that opens orders and says yes. */
 final class FakeGateway {

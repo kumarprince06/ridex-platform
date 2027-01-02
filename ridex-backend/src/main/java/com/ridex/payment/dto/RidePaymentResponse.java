@@ -1,7 +1,7 @@
 package com.ridex.payment.dto;
 
-import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.payment.domain.PaymentStatus;
+import com.ridex.payment.enums.PaymentMethod;
+import com.ridex.payment.enums.PaymentStatus;
 
 /**
  * What the rider's app needs to settle a trip.

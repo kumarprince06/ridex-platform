@@ -2,9 +2,9 @@ package com.ridex.driver.dto;
 
 import java.time.Instant;
 
-import com.ridex.driver.domain.DriverDocument;
-import com.ridex.driver.domain.DriverDocumentStatus;
-import com.ridex.driver.domain.DriverDocumentType;
+import com.ridex.driver.entity.DriverDocument;
+import com.ridex.driver.enums.DriverDocumentStatus;
+import com.ridex.driver.enums.DriverDocumentType;
 
 /** No storage key: a client never needs it, and it is the one field that locates the KYC file. */
 public record DriverDocumentResponse(

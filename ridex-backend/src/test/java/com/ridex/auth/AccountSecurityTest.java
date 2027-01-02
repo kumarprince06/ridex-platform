@@ -8,12 +8,15 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.auth.dto.ChangePasswordRequest;
 import com.ridex.auth.dto.LoginRequest;
 import com.ridex.auth.dto.RegisterRequest;
 import com.ridex.shared.exception.ValidationException;
+import com.ridex.auth.service.AuthService;
+import com.ridex.auth.repository.RefreshTokenRepository;
+import com.ridex.auth.repository.UserRepository;
 
 // Not @Transactional: auth events are written in their own transaction, so a user this test never
 // committed does not exist by the time one is recorded against them.
@@ -73,7 +76,7 @@ class AccountSecurityTest {
         authService.register(new RegisterRequest(email, "Original@2026", UserRole.RIDER));
 
         var user = userRepository.findByEmail(email).orElseThrow();
-        user.setStatus(com.ridex.auth.domain.UserStatus.ACTIVE);
+        user.setStatus(com.ridex.auth.enums.UserStatus.ACTIVE);
         userRepository.save(user);
 
         authService.login(new LoginRequest(email, "Original@2026", AppContext.RIDER), "test-agent", "127.0.0.1");

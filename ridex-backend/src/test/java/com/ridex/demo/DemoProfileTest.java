@@ -21,12 +21,12 @@ import org.springframework.web.context.WebApplicationContext;
 import org.testcontainers.containers.GenericContainer;
 import org.testcontainers.postgresql.PostgreSQLContainer;
 
-import com.ridex.auth.AuthService;
-import com.ridex.auth.UserRepository;
-import com.ridex.auth.domain.AppContext;
-import com.ridex.auth.domain.UserRole;
+import com.ridex.auth.service.AuthService;
+import com.ridex.auth.repository.UserRepository;
+import com.ridex.auth.enums.AppContext;
+import com.ridex.auth.enums.UserRole;
 import com.ridex.auth.dto.LoginRequest;
-import com.ridex.dispatch.DriverDutyService;
+import com.ridex.dispatch.service.DriverDutyService;
 import com.ridex.dispatch.dto.DutyRequest;
 
 // Its own Postgres and Redis, not the shared @IntegrationTest pair: the seeded accounts would

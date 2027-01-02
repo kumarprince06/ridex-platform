@@ -2,7 +2,7 @@ package com.ridex.trip.dto;
 
 import java.time.Instant;
 
-import com.ridex.ride.domain.RideStatus;
+import com.ridex.ride.enums.RideStatus;
 
 /**
  * One line in the driver's trip history.

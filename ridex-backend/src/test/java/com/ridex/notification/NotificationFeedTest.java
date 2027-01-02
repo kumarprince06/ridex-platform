@@ -13,6 +13,10 @@ import com.ridex.auth.UserRepository;
 import com.ridex.auth.domain.User;
 import com.ridex.auth.domain.UserRole;
 import com.ridex.auth.domain.UserStatus;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.NotificationFeedService;
+import com.ridex.notification.service.Notifier;
+import com.ridex.notification.repository.OutboxRepository;
 
 /** What a person is told, and whether they can find it again. */
 @IntegrationTest

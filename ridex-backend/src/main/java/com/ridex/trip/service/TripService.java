@@ -14,8 +14,8 @@ import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.driver.entity.DriverProfile;
-import com.ridex.notification.DeliveryChannel;
-import com.ridex.notification.Notifier;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.Notifier;
 import com.ridex.payment.PaymentService;
 import com.ridex.points.service.PointsService;
 import com.ridex.pricing.repository.PricingRuleRepository;

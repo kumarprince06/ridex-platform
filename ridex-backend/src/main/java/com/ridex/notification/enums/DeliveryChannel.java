@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.enums;
 
 public enum DeliveryChannel {
     EMAIL,

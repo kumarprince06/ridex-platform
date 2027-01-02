@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.scheduler;
 
 import java.time.Duration;
 import java.time.Instant;
@@ -14,6 +14,14 @@ import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.NotificationChannel;
+import com.ridex.notification.entity.NotificationPreference;
+import com.ridex.notification.repository.NotificationPreferenceRepository;
+import com.ridex.notification.service.NotificationTemplates;
+import com.ridex.notification.entity.OutboxMessage;
+import com.ridex.notification.repository.OutboxRepository;
+import com.ridex.notification.enums.OutboxStatus;
 
 // Drains the outbox. Nothing sends inside a business transaction: a completed signup must not be
 // rolled back because a mail server was briefly unreachable.

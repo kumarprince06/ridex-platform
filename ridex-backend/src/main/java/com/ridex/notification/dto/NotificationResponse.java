@@ -2,7 +2,7 @@ package com.ridex.notification.dto;
 
 import java.time.Instant;
 
-import com.ridex.notification.UserNotification;
+import com.ridex.notification.entity.UserNotification;
 
 /** One line in the feed, in the words the person was actually told. */
 public record NotificationResponse(

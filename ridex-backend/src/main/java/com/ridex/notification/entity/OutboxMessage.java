@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.entity;
 
 import java.time.Instant;
 
@@ -14,6 +14,8 @@ import jakarta.persistence.Table;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.enums.OutboxStatus;
 
 @Getter
 @Setter

@@ -15,8 +15,8 @@ import com.ridex.driver.enums.DriverDocumentStatus;
 import com.ridex.driver.enums.DriverDocumentType;
 import com.ridex.driver.entity.DriverProfile;
 import com.ridex.driver.dto.DriverDocumentResponse;
-import com.ridex.notification.DeliveryChannel;
-import com.ridex.notification.Notifier;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.Notifier;
 import com.ridex.shared.exception.NotFoundException;
 import com.ridex.shared.exception.ValidationException;
 

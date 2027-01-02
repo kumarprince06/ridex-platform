@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -23,6 +23,7 @@ import com.ridex.platform.security.JwtPrincipal;
 import jakarta.validation.Valid;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.notification.service.NotificationFeedService;
 
 /**
  * The notification feed, for whoever is holding the phone.

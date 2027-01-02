@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
 
 import java.time.Instant;
 import java.util.List;
@@ -11,6 +11,9 @@ import com.ridex.notification.dto.NotificationResponse;
 import com.ridex.notification.dto.UpdatePreferencesRequest;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.notification.entity.NotificationPreference;
+import com.ridex.notification.repository.NotificationPreferenceRepository;
+import com.ridex.notification.repository.UserNotificationRepository;
 
 /**
  * What a person has been told, and what they have not read yet.

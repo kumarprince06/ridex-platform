@@ -6,7 +6,7 @@ import java.util.Currency;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.notification.Notifier;
+import com.ridex.notification.service.Notifier;
 import com.ridex.payment.domain.Payment;
 import com.ridex.payment.domain.PaymentStatus;
 import com.ridex.payment.domain.Refund;

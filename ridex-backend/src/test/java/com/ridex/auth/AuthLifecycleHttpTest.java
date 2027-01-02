@@ -18,7 +18,7 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 import org.springframework.web.context.WebApplicationContext;
 
 import com.jayway.jsonpath.JsonPath;
-import com.ridex.notification.OutboxRepository;
+import com.ridex.notification.repository.OutboxRepository;
 import com.ridex.shared.util.VerificationTokenGenerator;
 
 // The whole account lifecycle through the real filter chain, controllers and Postgres - the path a

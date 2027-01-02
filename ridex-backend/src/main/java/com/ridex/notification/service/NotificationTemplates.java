@@ -1,10 +1,11 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
 
 import java.util.List;
 
 import org.springframework.stereotype.Component;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.notification.entity.OutboxMessage;
 
 /**
  * Wording in one place.

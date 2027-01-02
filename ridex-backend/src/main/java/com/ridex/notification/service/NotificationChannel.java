@@ -1,4 +1,6 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
+
+import com.ridex.notification.enums.DeliveryChannel;
 
 // One interface, one implementation per transport. Which one carries a message is a routing
 // decision, never something the caller hard-codes.

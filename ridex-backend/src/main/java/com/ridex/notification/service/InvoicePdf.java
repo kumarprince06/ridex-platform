@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;

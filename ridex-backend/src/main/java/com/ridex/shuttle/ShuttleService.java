@@ -11,8 +11,8 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.notification.DeliveryChannel;
-import com.ridex.notification.Notifier;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.service.Notifier;
 import com.ridex.payment.OutstandingPayments;
 import com.ridex.payment.ShuttlePaymentService;
 import com.ridex.payment.domain.PaymentMethod;

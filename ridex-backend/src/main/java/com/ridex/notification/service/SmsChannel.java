@@ -1,8 +1,9 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
 
 import org.springframework.stereotype.Component;
 
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.notification.enums.DeliveryChannel;
 
 // ponytail: logs instead of sending. A real provider needs an account, per-message billing and -
 // for India - DLT template registration, none of which should be decided by whoever wires the

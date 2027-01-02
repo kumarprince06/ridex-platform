@@ -1,4 +1,4 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
 
 import java.nio.charset.StandardCharsets;
 
@@ -13,6 +13,7 @@ import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import com.ridex.notification.enums.DeliveryChannel;
 
 // Points at Mailpit locally, which accepts everything and delivers nothing onward, so a wrong
 // address in development cannot reach a real person.

@@ -1,8 +1,13 @@
-package com.ridex.notification;
+package com.ridex.notification.service;
 
 import org.springframework.stereotype.Service;
 
 import lombok.RequiredArgsConstructor;
+import com.ridex.notification.enums.DeliveryChannel;
+import com.ridex.notification.entity.OutboxMessage;
+import com.ridex.notification.repository.OutboxRepository;
+import com.ridex.notification.entity.UserNotification;
+import com.ridex.notification.repository.UserNotificationRepository;
 
 // The only way anything gets sent. No @Transactional: it joins the caller's transaction on
 // purpose, so the row is written with the change that caused it and rolls back with it too.

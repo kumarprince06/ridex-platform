@@ -2,7 +2,7 @@ package com.ridex.auth.domain;
 
 import java.time.Instant;
 
-import com.ridex.notification.DeliveryChannel;
+import com.ridex.notification.enums.DeliveryChannel;
 import com.ridex.shared.util.UlidGenerator;
 
 import jakarta.persistence.Column;

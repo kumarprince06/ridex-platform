@@ -34,6 +34,8 @@ import com.ridex.vehicle.repository.DriverVehicleRepository;
 import com.ridex.vehicle.entity.DriverVehicle;
 import com.ridex.vehicle.enums.VehicleStatus;
 import com.ridex.vehicle.enums.VehicleType;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.service.ShuttleService;
 
 @IntegrationTest
 class RegularCrewTest {

@@ -16,7 +16,7 @@ import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.ridex.admin.dto.AdminDepartureResponse;
-import com.ridex.shuttle.AdminShuttleService;
+import com.ridex.shuttle.service.AdminShuttleService;
 
 import lombok.RequiredArgsConstructor;
 

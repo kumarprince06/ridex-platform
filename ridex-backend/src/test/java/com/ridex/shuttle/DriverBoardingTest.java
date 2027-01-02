@@ -27,10 +27,10 @@ import com.ridex.payment.enums.PaymentMethod;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.shuttle.domain.Route;
-import com.ridex.shuttle.domain.RouteFare;
-import com.ridex.shuttle.domain.RouteStop;
-import com.ridex.shuttle.domain.ShuttleSchedule;
+import com.ridex.shuttle.entity.Route;
+import com.ridex.shuttle.entity.RouteFare;
+import com.ridex.shuttle.entity.RouteStop;
+import com.ridex.shuttle.entity.ShuttleSchedule;
 import com.ridex.shuttle.dto.BookSeatRequest;
 import com.ridex.payment.service.LedgerService;
 import com.ridex.payment.enums.LedgerAccountType;
@@ -38,6 +38,13 @@ import com.ridex.shuttle.dto.ShuttleBookingResponse;
 import java.util.Currency;
 import java.util.HashMap;
 import java.util.Map;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.service.DriverShuttleService;
+import com.ridex.shuttle.repository.RouteFareRepository;
+import com.ridex.shuttle.repository.RouteRepository;
+import com.ridex.shuttle.repository.ShuttleScheduleRepository;
+import com.ridex.shuttle.service.ShuttleService;
+import com.ridex.shuttle.repository.ShuttleTripRepository;
 
 /**
  * The driver's half of a shuttle seat: the manifest, and the code at the door.

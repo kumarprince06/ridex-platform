@@ -31,7 +31,8 @@ import com.ridex.auth.enums.UserStatus;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
-import com.ridex.shuttle.domain.*;
+import com.ridex.shuttle.entity.*;
+import com.ridex.shuttle.enums.*;
 import com.ridex.payment.enums.PaymentMethod;
 import com.ridex.shuttle.dto.BookSeatRequest;
 import com.ridex.payment.repository.PaymentRepository;
@@ -40,6 +41,13 @@ import com.ridex.points.service.PointsService;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
+import com.ridex.shuttle.repository.PassProductRepository;
+import com.ridex.shuttle.service.PassService;
+import com.ridex.shuttle.repository.RouteFareRepository;
+import com.ridex.shuttle.repository.RouteRepository;
+import com.ridex.shuttle.repository.ShuttleBookingRepository;
+import com.ridex.shuttle.repository.ShuttleScheduleRepository;
+import com.ridex.shuttle.service.ShuttleService;
 
 /** Seat inventory, and the race that decides who actually gets 4A. */
 @IntegrationTest

@@ -3,6 +3,7 @@ package com.ridex.shuttle;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
+import com.ridex.shuttle.service.SeatMap;
 
 class SeatMapTest {
 

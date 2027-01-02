@@ -35,6 +35,11 @@ import com.ridex.shuttle.dto.PassPricingRequest;
 import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.StopRequest;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.repository.PassRepository;
+import com.ridex.shuttle.service.PassService;
+import com.ridex.shuttle.repository.ShuttleBookingRepository;
+import com.ridex.shuttle.service.ShuttleService;
 
 @IntegrationTest
 class RefundsTest {

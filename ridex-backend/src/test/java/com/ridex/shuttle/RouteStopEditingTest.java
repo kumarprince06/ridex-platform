@@ -31,6 +31,9 @@ import com.ridex.shuttle.dto.RouteRequest;
 import com.ridex.shuttle.dto.ScheduleRequest;
 import com.ridex.shuttle.dto.StopRequest;
 import com.ridex.shared.exception.NotFoundException;
+import com.ridex.shuttle.service.AdminShuttleService;
+import com.ridex.shuttle.repository.ShuttleBookingRepository;
+import com.ridex.shuttle.service.ShuttleService;
 
 @IntegrationTest
 class RouteStopEditingTest {

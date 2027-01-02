@@ -10,9 +10,9 @@ import tools.jackson.databind.ObjectMapper;
 import com.ridex.payment.entity.Payment;
 import com.ridex.payment.entity.PaymentEvent;
 import com.ridex.payment.enums.PaymentStatus;
-import com.ridex.shuttle.PassService;
-import com.ridex.shuttle.ShuttleBookingRepository;
-import com.ridex.shuttle.ShuttleService;
+import com.ridex.shuttle.service.PassService;
+import com.ridex.shuttle.repository.ShuttleBookingRepository;
+import com.ridex.shuttle.service.ShuttleService;
 import com.ridex.wallet.service.DriverWalletService;
 
 import io.micrometer.core.instrument.Counter;

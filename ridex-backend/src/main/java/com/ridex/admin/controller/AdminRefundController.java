@@ -13,7 +13,7 @@ import com.ridex.admin.dto.CancelDepartureRequest;
 import com.ridex.admin.dto.RefundRequest;
 import com.ridex.payment.service.RefundService;
 import com.ridex.platform.security.JwtPrincipal;
-import com.ridex.shuttle.ShuttleService;
+import com.ridex.shuttle.service.ShuttleService;
 
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;

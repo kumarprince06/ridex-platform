@@ -185,22 +185,27 @@ belong in the same commit; splitting them into separate repos only lets them dri
 
 ## Architecture
 
-Package by feature, one deployable:
+Package by feature, one deployable, with the same layers inside every feature:
 
 ```
 com.ridex
-├── auth/            AuthController, AuthService, repositories, dto/, domain/
-├── rider/           rider profile
-├── driver/          onboarding, documents
-├── vehicle/         vehicles
-├── maps/            MapsProvider port, dto/, domain/, google/
+├── trip/
+│   ├── controller/   REST and STOMP endpoints
+│   ├── service/      business logic and helpers
+│   ├── repository/   Spring Data repositories and SQL queries
+│   ├── entity/       JPA entities
+│   ├── enums/        statuses and types
+│   └── dto/          request and response records
+├── payment/         + scheduler/ (background jobs), razorpay/ (gateway)
+├── maps/            + model/ (plain records), google/, ors/, nominatim/ (providers)
+├── ...              auth, rider, driver, vehicle, dispatch, ride, pricing, shuttle, admin ...
 ├── platform/        security, error handling — cross-cutting, owned by no feature
 └── shared/          primitives used by more than one feature
 ```
 
-Each feature owns its controller, service, repository, DTOs and domain model. `<feature>/domain/`
-holds the entities and rules and imports no Spring, so fare maths and state machines test without
-booting a context. A feature reaches another through its service, never at its `domain/` classes.
+Calls only go down: controller → service → repository. Scheduled jobs sit beside services and may use
+repositories. Entities, enums and models import no Spring, so fare maths and state machines test
+without booting a context.
 
 Enforced by `PackageStructureTest` (ArchUnit) — a violation fails the build.
 

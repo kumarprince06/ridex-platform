@@ -102,7 +102,7 @@ read them.
 **Out.** Replacing polling with a STOMP client. Polling is honest and nothing above it changes when
 the socket lands.
 
-**Files.** `ride/dto/RideResponse.java`, `ride/RideRequestService.java`;
+**Files.** `ride/dto/RideResponse.java`, `ride/service/RideRequestService.java`;
 `ridex-rider-app/src/api/rideStatus.ts` and the four driver-* screens;
 `ridex-partner-app` trip screens.
 
@@ -124,7 +124,7 @@ riders holding a seat on a departure, from 15 minutes before it leaves, (c) the 
 
 **Out.** Route replay and trip history playback.
 
-**Files.** `location/DriverPresence.java` plus a new endpoint or STOMP topic; `MapCanvas.tsx` in
+**Files.** `location/service/DriverPresence.java` plus a new endpoint or STOMP topic; `MapCanvas.tsx` in
 the rider app; `LiveMapPage.tsx` in admin.
 
 **Done when.** Moving the partner-app device moves the marker on the rider app and the admin map.

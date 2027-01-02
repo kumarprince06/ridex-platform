@@ -61,11 +61,16 @@ sixty unrelated services.
 ### Decision
 
 Package by feature: `auth/`, `driver/`, `trip/`, `payment/` and so on, each holding its own
-controller, service, repository, `dto/` and `domain/`. Cross-cutting concerns go in `platform/`;
+`controller/`, `service/`, `repository/`, `entity/`, `enums/` and `dto/` packages (plus `scheduler/`
+or `model/` where a feature has them). Cross-cutting concerns go in `platform/`;
 genuinely shared primitives in `shared/`.
 
-`<feature>/domain/` keeps the layer discipline that mattered: no Spring imports, so state machines
-and fare maths test without a context.
+Inside a feature, calls only go down: controller → service → repository. Entities, enums and models
+import no Spring, so state machines and fare maths test without a context.
+
+*Revised January 2027:* features first kept entities and rules together in `<feature>/domain/`, with
+controller, service and repository side by side in the feature root. They were split into explicit
+layer packages so the layering itself can be checked, not only the Spring-free core.
 
 Enforced by `PackageStructureTest` (ArchUnit) — the structure fails the build rather than relying
 on review.

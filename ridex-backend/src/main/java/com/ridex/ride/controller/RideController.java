@@ -9,7 +9,7 @@ import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import com.ridex.payment.PaymentService;
+import com.ridex.payment.service.PaymentService;
 import com.ridex.payment.dto.ConfirmPaymentRequest;
 import com.ridex.payment.dto.RidePaymentResponse;
 import com.ridex.platform.security.JwtPrincipal;

@@ -16,7 +16,7 @@ import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.driver.entity.DriverProfile;
 import com.ridex.notification.enums.DeliveryChannel;
 import com.ridex.notification.service.Notifier;
-import com.ridex.payment.PaymentService;
+import com.ridex.payment.service.PaymentService;
 import com.ridex.points.service.PointsService;
 import com.ridex.pricing.repository.PricingRuleRepository;
 import com.ridex.pricing.model.Fare;
@@ -76,7 +76,7 @@ public class TripService {
     private final PointsService pointsService;
     private final PaymentService paymentService;
     private final Notifier notifier;
-    private final com.ridex.payment.DriverEarningRepository driverEarningRepository;
+    private final com.ridex.payment.repository.DriverEarningRepository driverEarningRepository;
     private final RideRatingRepository rideRatingRepository;
 
     /**

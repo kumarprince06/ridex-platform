@@ -6,10 +6,10 @@ import org.springframework.transaction.annotation.Transactional;
 import com.ridex.admin.dto.AdminPaymentDetailResponse;
 import com.ridex.admin.dto.AdminPaymentResponse;
 import com.ridex.admin.dto.PageResponse;
-import com.ridex.payment.PaymentEventRepository;
-import com.ridex.payment.PaymentRepository;
-import com.ridex.payment.domain.PaymentEvent;
-import com.ridex.payment.domain.PaymentStatus;
+import com.ridex.payment.repository.PaymentEventRepository;
+import com.ridex.payment.repository.PaymentRepository;
+import com.ridex.payment.entity.PaymentEvent;
+import com.ridex.payment.enums.PaymentStatus;
 import com.ridex.shared.exception.NotFoundException;
 
 import lombok.RequiredArgsConstructor;

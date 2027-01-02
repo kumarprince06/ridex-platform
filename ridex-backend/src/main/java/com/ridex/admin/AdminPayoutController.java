@@ -11,8 +11,8 @@ import org.springframework.web.bind.annotation.*;
 
 import com.ridex.admin.dto.PageResponse;
 import com.ridex.driver.dto.ReviewDecisionRequest;
-import com.ridex.payment.PayoutService;
-import com.ridex.payment.domain.PayoutStatus;
+import com.ridex.payment.service.PayoutService;
+import com.ridex.payment.enums.PayoutStatus;
 import com.ridex.payment.dto.PayoutResponse;
 import com.ridex.payment.dto.SettlePayoutRequest;
 

@@ -20,10 +20,10 @@ import com.ridex.auth.entity.User;
 import com.ridex.auth.enums.UserRole;
 import com.ridex.auth.enums.UserStatus;
 import com.ridex.notification.repository.OutboxRepository;
-import com.ridex.payment.PaymentProviders;
-import com.ridex.payment.PaymentRepository;
-import com.ridex.payment.RefundService;
-import com.ridex.payment.domain.PaymentMethod;
+import com.ridex.payment.service.PaymentProviders;
+import com.ridex.payment.repository.PaymentRepository;
+import com.ridex.payment.service.RefundService;
+import com.ridex.payment.enums.PaymentMethod;
 import com.ridex.points.service.PointsService;
 import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
@@ -105,7 +105,7 @@ class RefundsTest {
                 .isInstanceOf(ValidationException.class);
         refundService.refundAsPoints(paymentId, 4000, "The rest", null);
         assertThat(paymentRepository.findById(paymentId).orElseThrow().getStatus())
-                .isEqualTo(com.ridex.payment.domain.PaymentStatus.REFUNDED);
+                .isEqualTo(com.ridex.payment.enums.PaymentStatus.REFUNDED);
     }
 
     private BookSeatRequest seat(String label) {

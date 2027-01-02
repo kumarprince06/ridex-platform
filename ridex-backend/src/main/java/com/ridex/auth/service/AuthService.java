@@ -88,7 +88,7 @@ public class AuthService {
     private Duration refreshReuseGrace;
 
     @PostConstruct
-    void generateDecoyHash() {
+    public void generateDecoyHash() {
         absentUserHash = passwordEncoder.encode(UUID.randomUUID().toString());
     }
 

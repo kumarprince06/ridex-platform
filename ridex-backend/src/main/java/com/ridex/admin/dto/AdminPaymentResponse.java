@@ -2,8 +2,8 @@ package com.ridex.admin.dto;
 
 import java.time.Instant;
 
-import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.payment.domain.PaymentStatus;
+import com.ridex.payment.enums.PaymentMethod;
+import com.ridex.payment.enums.PaymentStatus;
 
 public record AdminPaymentResponse(
         String id,

@@ -1,6 +1,6 @@
 package com.ridex.ride.dto;
 
-import com.ridex.payment.domain.PaymentMethod;
+import com.ridex.payment.enums.PaymentMethod;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;

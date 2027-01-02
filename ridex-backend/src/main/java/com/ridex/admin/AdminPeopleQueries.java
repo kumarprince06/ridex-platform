@@ -19,7 +19,7 @@ import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.driver.enums.DriverOnboardingStatus;
 import com.ridex.driver.entity.DriverProfile;
 import com.ridex.location.service.DriverPresence;
-import com.ridex.payment.PaymentService;
+import com.ridex.payment.service.PaymentService;
 import com.ridex.points.service.PointsService;
 import com.ridex.ride.repository.RideRequestRepository;
 import com.ridex.ride.entity.RideRequest;

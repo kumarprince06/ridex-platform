@@ -7,9 +7,9 @@ import java.util.List;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import com.ridex.payment.ShuttlePaymentService;
-import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.payment.domain.PaymentStatus;
+import com.ridex.payment.service.ShuttlePaymentService;
+import com.ridex.payment.enums.PaymentMethod;
+import com.ridex.payment.enums.PaymentStatus;
 import com.ridex.rider.repository.RiderProfileRepository;
 import com.ridex.shared.money.Money;
 import com.ridex.rider.entity.RiderProfile;

@@ -1,6 +1,6 @@
 package com.ridex.shuttle.dto;
 
-import com.ridex.payment.domain.PaymentMethod;
+import com.ridex.payment.enums.PaymentMethod;
 
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Pattern;

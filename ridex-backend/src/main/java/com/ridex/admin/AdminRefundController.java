@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import com.ridex.admin.dto.CancelDepartureRequest;
 import com.ridex.admin.dto.RefundRequest;
-import com.ridex.payment.RefundService;
+import com.ridex.payment.service.RefundService;
 import com.ridex.platform.security.JwtPrincipal;
 import com.ridex.shuttle.ShuttleService;
 

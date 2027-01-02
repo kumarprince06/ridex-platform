@@ -22,7 +22,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import com.ridex.IntegrationTest;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-import com.ridex.payment.PaymentProviders;
+import com.ridex.payment.service.PaymentProviders;
 
 import com.ridex.auth.repository.UserRepository;
 import com.ridex.auth.entity.User;
@@ -32,10 +32,10 @@ import com.ridex.rider.service.RiderProfileService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.ValidationException;
 import com.ridex.shuttle.domain.*;
-import com.ridex.payment.domain.PaymentMethod;
+import com.ridex.payment.enums.PaymentMethod;
 import com.ridex.shuttle.dto.BookSeatRequest;
-import com.ridex.payment.PaymentRepository;
-import com.ridex.payment.PaymentWebhookService;
+import com.ridex.payment.repository.PaymentRepository;
+import com.ridex.payment.service.PaymentWebhookService;
 import com.ridex.points.service.PointsService;
 import java.time.Instant;
 import java.util.ArrayList;

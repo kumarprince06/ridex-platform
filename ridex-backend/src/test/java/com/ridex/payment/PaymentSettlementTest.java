@@ -42,10 +42,10 @@ import com.ridex.driver.entity.DriverProfile;
 import com.ridex.location.service.DriverPresence;
 import com.ridex.maps.service.MapsService;
 import com.ridex.maps.model.RouteEstimate;
-import com.ridex.payment.domain.LedgerAccountType;
-import com.ridex.payment.domain.Payment;
-import com.ridex.payment.domain.PaymentMethod;
-import com.ridex.payment.domain.PaymentStatus;
+import com.ridex.payment.enums.LedgerAccountType;
+import com.ridex.payment.entity.Payment;
+import com.ridex.payment.enums.PaymentMethod;
+import com.ridex.payment.enums.PaymentStatus;
 import com.ridex.points.service.PointsService;
 import com.ridex.pricing.service.FareEstimateService;
 import com.ridex.pricing.dto.EstimateRequest;
@@ -57,6 +57,14 @@ import com.ridex.trip.repository.TripRepository;
 import com.ridex.trip.service.TripService;
 import com.ridex.trip.dto.CompleteTripRequest;
 import com.ridex.trip.dto.StartTripRequest;
+import com.ridex.payment.service.CashPaymentProvider;
+import com.ridex.payment.repository.DriverEarningRepository;
+import com.ridex.payment.service.LedgerService;
+import com.ridex.payment.scheduler.PaymentOrderWorker;
+import com.ridex.payment.service.PaymentProvider;
+import com.ridex.payment.service.PaymentProviders;
+import com.ridex.payment.repository.PaymentRepository;
+import com.ridex.payment.service.PaymentService;
 
 /**
  * The rule this file exists for: <b>a rider's discount comes out of the platform's share, never
@@ -294,7 +302,7 @@ class PaymentSettlementTest {
         String tripId = runTripToCompletion(book(0));
 
         // Completion already settled it; a retry must return the same payment, not make another.
-        paymentService.settleTrip(tripId, 0, com.ridex.payment.domain.PaymentMethod.CASH);
+        paymentService.settleTrip(tripId, 0, com.ridex.payment.enums.PaymentMethod.CASH);
 
         assertThat(paymentRepository.findAll().stream()
                 // Shuttle seats are payments with no trip, and this scans every payment in the

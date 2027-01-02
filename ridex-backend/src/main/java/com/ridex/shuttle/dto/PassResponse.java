@@ -2,7 +2,7 @@ package com.ridex.shuttle.dto;
 
 import java.time.LocalDate;
 
-import com.ridex.payment.domain.PaymentStatus;
+import com.ridex.payment.enums.PaymentStatus;
 
 public record PassResponse(
         String id,

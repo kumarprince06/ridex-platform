@@ -3,7 +3,7 @@ package com.ridex.ride.entity;
 import java.math.BigDecimal;
 import java.time.Instant;
 
-import com.ridex.payment.domain.PaymentMethod;
+import com.ridex.payment.enums.PaymentMethod;
 import com.ridex.pricing.entity.FareEstimate;
 import com.ridex.pricing.entity.RideType;
 import com.ridex.rider.entity.RiderProfile;

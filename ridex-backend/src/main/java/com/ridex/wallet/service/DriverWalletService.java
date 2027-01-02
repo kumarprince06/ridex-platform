@@ -8,11 +8,11 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import com.ridex.driver.repository.DriverProfileRepository;
-import com.ridex.payment.LedgerService;
-import com.ridex.payment.PaymentProvider;
-import com.ridex.payment.PaymentProviders;
-import com.ridex.payment.domain.LedgerAccountType;
-import com.ridex.payment.domain.PaymentMethod;
+import com.ridex.payment.service.LedgerService;
+import com.ridex.payment.service.PaymentProvider;
+import com.ridex.payment.service.PaymentProviders;
+import com.ridex.payment.enums.LedgerAccountType;
+import com.ridex.payment.enums.PaymentMethod;
 import com.ridex.platform.settings.SettingsService;
 import com.ridex.shared.exception.ConflictException;
 import com.ridex.shared.exception.NotFoundException;

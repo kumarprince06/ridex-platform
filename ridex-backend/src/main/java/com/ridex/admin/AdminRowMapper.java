@@ -8,7 +8,7 @@ import com.ridex.admin.dto.AdminRiderResponse;
 import com.ridex.admin.dto.AdminTripResponse;
 import com.ridex.driver.repository.DriverProfileRepository;
 import com.ridex.driver.entity.DriverProfile;
-import com.ridex.payment.domain.Payment;
+import com.ridex.payment.entity.Payment;
 import com.ridex.ride.entity.RideRequest;
 import com.ridex.rider.entity.RiderProfile;
 import com.ridex.trip.repository.TripRepository;
